@@ -10,7 +10,6 @@ import {
   Mail,
   MapPin,
   Menu,
-  MoreHorizontal,
   Phone,
   ShieldCheck,
   X,
@@ -41,7 +40,6 @@ export function PortalShell({
 }) {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
@@ -99,53 +97,6 @@ export function PortalShell({
                   </Link>
                 );
               })}
-
-              {/* Overflow Quick Links ("Lainnya") */}
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setMoreOpen((v) => !v)}
-                  className="px-3 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-[#0F2937] hover:bg-slate-50 inline-flex items-center gap-1 transition"
-                >
-                  <span>Lainnya</span>
-                  <MoreHorizontal className="w-4 h-4" />
-                </button>
-                {moreOpen && (
-                  <div
-                    className="absolute right-0 mt-2 w-60 rounded-2xl bg-white shadow-xl border border-slate-100 p-2 z-50"
-                    onMouseLeave={() => setMoreOpen(false)}
-                  >
-                    <Link
-                      href="/keuangan?tab=iuran"
-                      onClick={() => setMoreOpen(false)}
-                      className="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-[#E8F7F9] hover:text-[#0E909C]"
-                    >
-                      Iuran Kas Bulanan Warga
-                    </Link>
-                    <Link
-                      href="/keuangan?tab=arisan"
-                      onClick={() => setMoreOpen(false)}
-                      className="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-[#E8F7F9] hover:text-[#0E909C]"
-                    >
-                      Arisan & Ketempatan RT
-                    </Link>
-                    <Link
-                      href="/layanan?tab=regulasi"
-                      onClick={() => setMoreOpen(false)}
-                      className="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-[#E8F7F9] hover:text-[#0E909C]"
-                    >
-                      Dokumen Regulasi & SK RT
-                    </Link>
-                    <Link
-                      href="/layanan?tab=aspirasi"
-                      onClick={() => setMoreOpen(false)}
-                      className="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-[#E8F7F9] hover:text-[#0E909C]"
-                    >
-                      Pojok Warga & Rekap PDF
-                    </Link>
-                  </div>
-                )}
-              </div>
             </nav>
 
             {/* Right CTA & Contact */}

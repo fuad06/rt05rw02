@@ -142,6 +142,8 @@ Seluruh tabel menggunakan nama bersih tanpa karakter `_` (sesuai standar penamaa
 ---
 
 ## Status Arsitektur & Lingkungan Aktif
+- **Status Saat Ini:** Live Production (`https://rt05rw02.vercel.app`).
+- **Stack Terpilih:** Next.js 16.5 App Router (TypeScript + Tailwind CSS) + Drizzle ORM + Neon PostgreSQL (`aws-ap-southeast-1` Singapore, project `rt05rw02-db`) + Vercel Hosting + GitHub Public Repository (`https://github.com/fuad06/rt05rw02`).
 
 ## Skema Kolom Database Terkini
 - 13 Tabel Utama: `adminusers`, `profilrt`, `pengurus`, `warga`, `arisan`, `kasrt`, `iuran`, `berita`, `agenda`, `galeri`, `surat`, `regulasi`, `aspirasi`.
@@ -154,5 +156,5 @@ Seluruh tabel menggunakan nama bersih tanpa karakter `_` (sesuai standar penamaa
 - Seed database menggunakan atomic guard `onConflictDoNothing` pada `profilrt.id = 1` agar aman terhadap request konkuren.
 
 ## Log Pembaruan Resmi
-- **v1.0 (Draft PRD Awal):** Perancangan lengkap Portal Digital & Manajemen Kas RT 05 RW 02 Desa Ajibarang Kulon beserta fitur tambahan Iuran Kas Bulanan Warga.
 - **v1.0 (Initial Launch):** Implementasi penuh Portal Digital & Manajemen Kas RT 05 RW 02 Desa Ajibarang Kulon, database Neon Singapore, fitur Iuran Kas Bulanan Warga, cetak PDF Surat Pengantar & Rekap Aspirasi Bulanan, serta deploy live ke `https://rt05rw02.vercel.app`.
+- **v1.1 (Navbar Cleanup):** Menghapus tombol dropdown `Lainnya ...` pada navbar desktop di `src/components/PortalShell.tsx` agar bilah navigasi lebih ringkas karena semua sub-fitur sudah tersedia melalui menu utama dan tab halaman.
