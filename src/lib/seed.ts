@@ -57,25 +57,34 @@ async function runSeed(): Promise<void> {
 
   const { yearNum, monthNum, ym, dateIso } = getJakartaNowParts();
 
-  await db.insert(profilrt).values({
-    namart: "RT 05 RW 02",
-    desa: "Desa Ajibarang Kulon",
-    kecamatan: "Kecamatan Ajibarang",
-    kabupaten: "Kabupaten Banyumas",
-    visi: "Mewujudkan lingkungan RT 05 RW 02 Desa Ajibarang Kulon yang guyub, rukun, aman, bersih, transparan, dan modern dalam pelayanan warga.",
-    misi: "1. Menyelenggarakan pelayanan administrasi warga yang cepat, mudah, dan transparan.\n2. Mengelola kas dan anggaran RT secara akuntabel dan terbuka bagi seluruh warga.\n3. Memperkuat gotong royong, keamanan lingkungan (Siskamling), serta kebersihan wilayah.\n4. Mendorong partisipasi aktif warga dalam pembangunan dan kegiatan sosial kemasyarakatan.",
-    tipologi: "Permukiman Guyub & Semi-Perkotaan (Swadaya Mandiri)",
-    batasutara: "Jalan Desa / RT 04 RW 02 Ajibarang Kulon",
-    batasselatan: "Saluran Irigasi / Wilayah RT 06 RW 02",
-    batastimur: "Wilayah RW 01 Desa Ajibarang Kulon",
-    batasbarat: "Jalan Lingkungan / Perbatasan Desa Ajibarang Wetan",
-    latitude: "-7.4126",
-    longitude: "109.0668",
-    alamatsekretariat:
-      "Balai Pertemuan RT 05 RW 02, Desa Ajibarang Kulon, Kec. Ajibarang, Kab. Banyumas 53163",
-    notelepon: "0812-2650-0502",
-    email: "rt05rw02.ajibarangkulon@gmail.com",
-  });
+  const insertedProfil = await db
+    .insert(profilrt)
+    .values({
+      id: 1,
+      namart: "RT 05 RW 02",
+      desa: "Desa Ajibarang Kulon",
+      kecamatan: "Kecamatan Ajibarang",
+      kabupaten: "Kabupaten Banyumas",
+      visi: "Mewujudkan lingkungan RT 05 RW 02 Desa Ajibarang Kulon yang guyub, rukun, aman, bersih, transparan, dan modern dalam pelayanan warga.",
+      misi: "1. Menyelenggarakan pelayanan administrasi warga yang cepat, mudah, dan transparan.\n2. Mengelola kas dan anggaran RT secara akuntabel dan terbuka bagi seluruh warga.\n3. Memperkuat gotong royong, keamanan lingkungan (Siskamling), serta kebersihan wilayah.\n4. Mendorong partisipasi aktif warga dalam pembangunan dan kegiatan sosial kemasyarakatan.",
+      tipologi: "Permukiman Guyub & Semi-Perkotaan (Swadaya Mandiri)",
+      batasutara: "Jalan Desa / RT 04 RW 02 Ajibarang Kulon",
+      batasselatan: "Saluran Irigasi / Wilayah RT 06 RW 02",
+      batastimur: "Wilayah RW 01 Desa Ajibarang Kulon",
+      batasbarat: "Jalan Lingkungan / Perbatasan Desa Ajibarang Wetan",
+      latitude: "-7.4126",
+      longitude: "109.0668",
+      alamatsekretariat:
+        "Balai Pertemuan RT 05 RW 02, Desa Ajibarang Kulon, Kec. Ajibarang, Kab. Banyumas 53163",
+      notelepon: "0812-2650-0502",
+      email: "rt05rw02.ajibarangkulon@gmail.com",
+    })
+    .onConflictDoNothing({ target: profilrt.id })
+    .returning({ id: profilrt.id });
+
+  if (insertedProfil.length === 0) {
+    return;
+  }
 
   await db.insert(pengurus).values([
     {

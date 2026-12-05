@@ -142,9 +142,6 @@ Seluruh tabel menggunakan nama bersih tanpa karakter `_` (sesuai standar penamaa
 ---
 
 ## Status Arsitektur & Lingkungan Aktif
-- **Status Saat Ini:** Fase Blueprint PRD (`Menunggu Persetujuan OKE TERAPKAN`).
-- **Stack Terpilih:** Next.js App Router (TypeScript + Tailwind CSS) + Drizzle ORM + Neon PostgreSQL (`aws-ap-southeast-1` Singapore) + Vercel Hosting + GitHub Public Repository.
-- **Target Domain:** `rt05rw02.vercel.app` (akan dicek ketersediaannya secara otomatis saat tahap deploy).
 
 ## Skema Kolom Database Terkini
 - 13 Tabel Utama: `adminusers`, `profilrt`, `pengurus`, `warga`, `arisan`, `kasrt`, `iuran`, `berita`, `agenda`, `galeri`, `surat`, `regulasi`, `aspirasi`.
@@ -154,6 +151,8 @@ Seluruh tabel menggunakan nama bersih tanpa karakter `_` (sesuai standar penamaa
 - Iuran Lunas pada modul `iuran` otomatis menghasilkan record `Pemasukan` pada `kasrt` dengan `sumberref = kodeiuran`.
 - Nomor HP warga hanya diizinkan tampil pada sesi terautentikasi Admin.
 - Penomoran entitas otomatis menggunakan format `PREFIX-YYYYMM-XXX` (`MAX + 1` per periode bulan di backend).
+- Seed database menggunakan atomic guard `onConflictDoNothing` pada `profilrt.id = 1` agar aman terhadap request konkuren.
 
 ## Log Pembaruan Resmi
 - **v1.0 (Draft PRD Awal):** Perancangan lengkap Portal Digital & Manajemen Kas RT 05 RW 02 Desa Ajibarang Kulon beserta fitur tambahan Iuran Kas Bulanan Warga.
+- **v1.0 (Initial Launch):** Implementasi penuh Portal Digital & Manajemen Kas RT 05 RW 02 Desa Ajibarang Kulon, database Neon Singapore, fitur Iuran Kas Bulanan Warga, cetak PDF Surat Pengantar & Rekap Aspirasi Bulanan, serta deploy live ke `https://rt05rw02.vercel.app`.
