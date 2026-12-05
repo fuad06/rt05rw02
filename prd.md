@@ -146,15 +146,16 @@ Seluruh tabel menggunakan nama bersih tanpa karakter `_` (sesuai standar penamaa
 - **Stack Terpilih:** Next.js 16.5 App Router (TypeScript + Tailwind CSS) + Drizzle ORM + Neon PostgreSQL (`aws-ap-southeast-1` Singapore, project `rt05rw02-db`) + Vercel Hosting + GitHub Public Repository (`https://github.com/fuad06/rt05rw02`).
 
 ## Skema Kolom Database Terkini
-- 13 Tabel Utama: `adminusers`, `profilrt`, `pengurus`, `warga`, `arisan`, `kasrt`, `iuran`, `berita`, `agenda`, `galeri`, `surat`, `regulasi`, `aspirasi`.
+- 13 Tabel Utama: `adminusers`, `profilrt`, `pengurus`, `warga` (memiliki kolom `nik` dan `nokk` terpisah), `arisan`, `kasrt`, `iuran`, `berita`, `agenda`, `galeri`, `surat`, `regulasi`, `aspirasi`.
 
 ## Logika Bisnis & Formula Hitung Berlaku
 - Saldo Kas RT = `SUM(Pemasukan kasrt) - SUM(Pengeluaran kasrt)`.
 - Iuran Lunas pada modul `iuran` otomatis menghasilkan record `Pemasukan` pada `kasrt` dengan `sumberref = kodeiuran`.
-- Nomor HP warga hanya diizinkan tampil pada sesi terautentikasi Admin.
+- Nomor HP, NIK, dan Nomor KK warga hanya diizinkan tampil pada sesi terautentikasi Admin.
 - Penomoran entitas otomatis menggunakan format `PREFIX-YYYYMM-XXX` (`MAX + 1` per periode bulan di backend).
 - Seed database menggunakan atomic guard `onConflictDoNothing` pada `profilrt.id = 1` agar aman terhadap request konkuren.
 
 ## Log Pembaruan Resmi
 - **v1.0 (Initial Launch):** Implementasi penuh Portal Digital & Manajemen Kas RT 05 RW 02 Desa Ajibarang Kulon, database Neon Singapore, fitur Iuran Kas Bulanan Warga, cetak PDF Surat Pengantar & Rekap Aspirasi Bulanan, serta deploy live ke `https://rt05rw02.vercel.app`.
 - **v1.1 (Navbar Cleanup):** Menghapus tombol dropdown `Lainnya ...` pada navbar desktop di `src/components/PortalShell.tsx` agar bilah navigasi lebih ringkas karena semua sub-fitur sudah tersedia melalui menu utama dan tab halaman.
+- **v1.2 (Surat SKU/SKTM & Kolom NIK Terpisah):** Mengubah jenis surat menjadi `Surat Pengantar SKU` & `Surat Pengantar SKTM`; menambahkan kolom `nik` terpisah pada tabel `warga` (non-destruktif) agar hitungan Kepala Keluarga dari `nokk` tetap akurat, menyelaraskan label form & tabel menjadi `NIK (16 Digit)`, `No. HP / WhatsApp`, `Nomor Rumah`, serta `Nomor Rumah & NIK`.

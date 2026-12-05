@@ -24,7 +24,7 @@ export async function PUT(
     const alamatblok = sanitizeText(body?.alamatblok, 120);
     if (!namalengkap || !alamatblok) {
       return NextResponse.json(
-        { error: "Nama lengkap dan alamat/blok wajib diisi." },
+        { error: "Nama lengkap dan nomor rumah wajib diisi." },
         { status: 400 }
       );
     }
@@ -32,6 +32,7 @@ export async function PUT(
     const [updated] = await db
       .update(warga)
       .set({
+        nik: sanitizeText(body?.nik, 30) || "-",
         nokk: sanitizeText(body?.nokk, 30) || "-",
         namalengkap,
         jeniskelamin:

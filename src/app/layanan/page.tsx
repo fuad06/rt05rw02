@@ -507,8 +507,8 @@ function LayananContent() {
                     <option>Surat Pengantar Domisili</option>
                     <option>Surat Pengantar KTP / KK</option>
                     <option>Surat Pengantar SKCK</option>
-                    <option>Surat Keterangan Usaha</option>
-                    <option>Surat Keterangan Tidak Mampu</option>
+                    <option>Surat Pengantar SKU</option>
+                    <option>Surat Pengantar SKTM</option>
                     <option>Surat Pengantar Nikah / Kependudukan</option>
                   </select>
                 </div>

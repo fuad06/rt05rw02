@@ -400,13 +400,13 @@ export default function ProfilPage() {
                 type="search"
                 value={searchWarga}
                 onChange={(e) => setSearchWarga(e.target.value)}
-                placeholder="Cari nama atau blok..."
+                placeholder="Cari nama atau nomor rumah..."
                 className="px-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E909C]/30 focus:border-[#0E909C]"
               />
             </div>
 
             <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-              Demi perlindungan privasi warga, kolom Nomor HP dan Nomor KK
+              Demi perlindungan privasi warga, kolom Nomor HP, NIK, dan Nomor KK
               disembunyikan di halaman publik dan hanya dapat diakses oleh
               Pengurus melalui Dashboard Admin.
             </div>
@@ -418,7 +418,7 @@ export default function ProfilPage() {
                     <th className="py-3 px-3 font-semibold">Kode</th>
                     <th className="py-3 px-3 font-semibold">Nama Lengkap</th>
                     <th className="py-3 px-3 font-semibold">Jenis Kelamin</th>
-                    <th className="py-3 px-3 font-semibold">Blok / Alamat</th>
+                    <th className="py-3 px-3 font-semibold">Nomor Rumah</th>
                     <th className="py-3 px-3 font-semibold">Hunian</th>
                     <th className="py-3 px-3 font-semibold">Arisan</th>
                   </tr>

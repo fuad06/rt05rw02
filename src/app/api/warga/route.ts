@@ -28,6 +28,7 @@ export async function GET(req: NextRequest) {
         or(
           ilike(warga.namalengkap, pattern),
           ilike(warga.kodewarga, pattern),
+          ilike(warga.nik, pattern),
           ilike(warga.nokk, pattern),
           ilike(warga.nohp, pattern),
           ilike(warga.alamatblok, pattern)
@@ -79,6 +80,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const namalengkap = sanitizeText(body?.namalengkap, 120);
+    const nik = sanitizeText(body?.nik, 30);
     const nokk = sanitizeText(body?.nokk, 30);
     const jeniskelamin =
       body?.jeniskelamin === "Perempuan" ? "Perempuan" : "Laki-laki";
@@ -89,7 +91,7 @@ export async function POST(req: NextRequest) {
 
     if (!namalengkap || !alamatblok) {
       return NextResponse.json(
-        { error: "Nama lengkap dan alamat/blok wajib diisi." },
+        { error: "Nama lengkap dan nomor rumah wajib diisi." },
         { status: 400 }
       );
     }
@@ -100,6 +102,7 @@ export async function POST(req: NextRequest) {
       .insert(warga)
       .values({
         kodewarga,
+        nik: nik || "-",
         nokk: nokk || "-",
         namalengkap,
         jeniskelamin,

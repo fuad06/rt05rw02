@@ -17,6 +17,7 @@ import { formatRupiah, getJakartaNowParts } from "@/lib/format";
 interface WargaItem {
   id: number;
   kodewarga: string;
+  nik: string;
   nokk: string;
   namalengkap: string;
   jeniskelamin: string;
@@ -50,6 +51,7 @@ export function AdminWargaTab() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState({
     namalengkap: "",
+    nik: "",
     nokk: "",
     jeniskelamin: "Laki-laki",
     nohp: "",
@@ -87,6 +89,7 @@ export function AdminWargaTab() {
     setEditingId(null);
     setForm({
       namalengkap: "",
+      nik: "",
       nokk: "",
       jeniskelamin: "Laki-laki",
       nohp: "",
@@ -176,20 +179,26 @@ export function AdminWargaTab() {
             className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
           />
           <input
-            placeholder="Nomor KK (16 Digit)"
+            placeholder="NIK (16 Digit)"
+            value={form.nik}
+            onChange={(e) => setForm({ ...form, nik: e.target.value })}
+            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
+          />
+          <input
+            placeholder="Nomor KK (Untuk Hitungan Kepala Keluarga)"
             value={form.nokk}
             onChange={(e) => setForm({ ...form, nokk: e.target.value })}
             className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
           />
           <input
-            placeholder="No. HP / WhatsApp (Khusus Admin)"
+            placeholder="No. HP / WhatsApp"
             value={form.nohp}
             onChange={(e) => setForm({ ...form, nohp: e.target.value })}
             className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
           />
           <input
             required
-            placeholder="Blok / Alamat Rumah (misal: Blok B No. 05) *"
+            placeholder="Nomor Rumah (misal: Blok B No. 05) *"
             value={form.alamatblok}
             onChange={(e) => setForm({ ...form, alamatblok: e.target.value })}
             className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
@@ -257,7 +266,7 @@ export function AdminWargaTab() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              placeholder="Cari nama, no HP, blok..."
+              placeholder="Cari nama, NIK, no HP, nomor rumah..."
               className="pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm"
             />
           </div>
@@ -269,7 +278,7 @@ export function AdminWargaTab() {
               <tr className="border-b border-slate-200 text-slate-500">
                 <th className="py-2.5 px-2">Nama & Kode</th>
                 <th className="py-2.5 px-2">No. HP</th>
-                <th className="py-2.5 px-2">Blok & KK</th>
+                <th className="py-2.5 px-2">Nomor Rumah & NIK</th>
                 <th className="py-2.5 px-2">Aksi</th>
               </tr>
             </thead>
@@ -288,9 +297,12 @@ export function AdminWargaTab() {
                     {w.nohp}
                   </td>
                   <td className="py-2.5 px-2 text-xs text-slate-600">
-                    <div>{w.alamatblok}</div>
-                    <div className="font-mono text-[11px] text-slate-400">
-                      KK: {w.nokk}
+                    <div className="font-medium text-[#0F2937]">{w.alamatblok}</div>
+                    <div className="font-mono text-[11px] text-slate-500">
+                      NIK: {w.nik || "-"}
+                    </div>
+                    <div className="font-mono text-[10px] text-slate-400">
+                      KK: {w.nokk || "-"}
                     </div>
                   </td>
                   <td className="py-2.5 px-2">
@@ -301,7 +313,8 @@ export function AdminWargaTab() {
                           setEditingId(w.id);
                           setForm({
                             namalengkap: w.namalengkap,
-                            nokk: w.nokk,
+                            nik: w.nik === "-" ? "" : w.nik || "",
+                            nokk: w.nokk === "-" ? "" : w.nokk || "",
                             jeniskelamin: w.jeniskelamin,
                             nohp: w.nohp,
                             alamatblok: w.alamatblok,

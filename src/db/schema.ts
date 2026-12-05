@@ -52,6 +52,7 @@ export const pengurus = pgTable("pengurus", {
 export const warga = pgTable("warga", {
   id: serial("id").primaryKey(),
   kodewarga: text("kodewarga").notNull().unique(),
+  nik: text("nik").default("-").notNull(),
   nokk: text("nokk").notNull(),
   namalengkap: text("namalengkap").notNull(),
   jeniskelamin: text("jeniskelamin").notNull(),
