@@ -152,11 +152,11 @@ export function AdminWargaTab() {
   const totalPages = Math.max(1, Math.ceil(total / 12));
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-4 soft-card rounded-2xl p-5 h-fit space-y-4">
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+      <div className="xl:col-span-5 soft-card rounded-2xl p-5 h-fit space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-[#0F2937] flex items-center gap-2">
-            <Users className="w-4 h-4 text-[#0E909C]" />
+            <Users className="w-4 h-4 text-[#0E909C]" aria-hidden="true" />
             {editingId ? "Edit Data Warga" : "Tambah Warga Baru"}
           </h3>
           {editingId && (
@@ -170,62 +170,116 @@ export function AdminWargaTab() {
           )}
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3 text-sm">
-          <input
-            required
-            placeholder="Nama Lengkap *"
-            value={form.namalengkap}
-            onChange={(e) => setForm({ ...form, namalengkap: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
-          />
-          <input
-            placeholder="NIK (16 Digit)"
-            value={form.nik}
-            onChange={(e) => setForm({ ...form, nik: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
-          />
-          <input
-            placeholder="Nomor KK (Untuk Hitungan Kepala Keluarga)"
-            value={form.nokk}
-            onChange={(e) => setForm({ ...form, nokk: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
-          />
-          <input
-            placeholder="No. HP / WhatsApp"
-            value={form.nohp}
-            onChange={(e) => setForm({ ...form, nohp: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
-          />
-          <input
-            required
-            placeholder="Nomor Rumah (misal: Blok B No. 05) *"
-            value={form.alamatblok}
-            onChange={(e) => setForm({ ...form, alamatblok: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
-          />
-          <div className="grid grid-cols-2 gap-2">
-            <select
-              value={form.jeniskelamin}
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div>
+            <label htmlFor="warga-nama" className="field-label">
+              Nama Lengkap *
+            </label>
+            <input
+              id="warga-nama"
+              required
+              placeholder="Contoh: H. Ahmad Suhardi"
+              value={form.namalengkap}
               onChange={(e) =>
-                setForm({ ...form, jeniskelamin: e.target.value })
+                setForm({ ...form, namalengkap: e.target.value })
               }
-              className="px-3 py-2 rounded-xl border border-slate-200 bg-white"
-            >
-              <option value="Laki-laki">Laki-laki</option>
-              <option value="Perempuan">Perempuan</option>
-            </select>
-            <select
-              value={form.statushunian}
-              onChange={(e) =>
-                setForm({ ...form, statushunian: e.target.value })
-              }
-              className="px-3 py-2 rounded-xl border border-slate-200 bg-white"
-            >
-              <option value="Tetap">Tetap</option>
-              <option value="Kontrak">Kontrak</option>
-            </select>
+              className="input-field"
+            />
           </div>
-          <label className="flex items-center gap-2 text-xs font-semibold text-slate-600">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="warga-nik" className="field-label">
+                NIK (16 Digit)
+              </label>
+              <input
+                id="warga-nik"
+                placeholder="3302..."
+                value={form.nik}
+                onChange={(e) => setForm({ ...form, nik: e.target.value })}
+                className="input-field"
+              />
+            </div>
+            <div>
+              <label htmlFor="warga-kk" className="field-label">
+                Nomor KK (Hitungan KK)
+              </label>
+              <input
+                id="warga-kk"
+                placeholder="3302..."
+                value={form.nokk}
+                onChange={(e) => setForm({ ...form, nokk: e.target.value })}
+                className="input-field"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="warga-hp" className="field-label">
+                No. HP / WhatsApp
+              </label>
+              <input
+                id="warga-hp"
+                placeholder="08..."
+                value={form.nohp}
+                onChange={(e) => setForm({ ...form, nohp: e.target.value })}
+                className="input-field"
+              />
+            </div>
+            <div>
+              <label htmlFor="warga-rumah" className="field-label">
+                Nomor Rumah *
+              </label>
+              <input
+                id="warga-rumah"
+                required
+                placeholder="Misal: Blok B No. 05"
+                value={form.alamatblok}
+                onChange={(e) =>
+                  setForm({ ...form, alamatblok: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="warga-jk" className="field-label">
+                Jenis Kelamin
+              </label>
+              <select
+                id="warga-jk"
+                value={form.jeniskelamin}
+                onChange={(e) =>
+                  setForm({ ...form, jeniskelamin: e.target.value })
+                }
+                className="input-field"
+              >
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="warga-hunian" className="field-label">
+                Status Hunian
+              </label>
+              <select
+                id="warga-hunian"
+                value={form.statushunian}
+                onChange={(e) =>
+                  setForm({ ...form, statushunian: e.target.value })
+                }
+                className="input-field"
+              >
+                <option value="Tetap">Tetap</option>
+                <option value="Kontrak">Kontrak</option>
+              </select>
+            </div>
+          </div>
+
+          <label className="flex items-center gap-2 text-xs font-semibold text-slate-600 pt-1">
             <input
               type="checkbox"
               checked={form.pesertaarisan}
@@ -235,12 +289,13 @@ export function AdminWargaTab() {
             />
             Ikut Peserta Arisan RT
           </label>
+
           <button
             type="submit"
             disabled={saving}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white font-semibold disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 min-h-[42px] py-2.5 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white text-sm font-semibold disabled:opacity-60 transition"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4" aria-hidden="true" />
             <span>
               {saving
                 ? "Menyimpan..."
@@ -252,40 +307,44 @@ export function AdminWargaTab() {
         </form>
       </div>
 
-      <div className="lg:col-span-8 soft-card rounded-2xl p-5 space-y-4">
+      <div className="xl:col-span-7 soft-card rounded-2xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="font-bold text-[#0F2937]">
             Data Warga & No. HP ({total} Terdaftar)
           </h3>
-          <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+          <div className="relative w-full sm:w-64">
+            <Search
+              className="w-4 h-4 text-slate-400 absolute left-3 top-3"
+              aria-hidden="true"
+            />
             <input
               type="search"
+              aria-label="Cari nama, NIK, nomor HP, atau nomor rumah"
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
                 setPage(1);
               }}
               placeholder="Cari nama, NIK, no HP, nomor rumah..."
-              className="pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm"
+              className="input-field pl-9"
             />
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+        <div className="table-frame">
+          <table className="fluid-table w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-slate-500">
-                <th className="py-2.5 px-2">Nama & Kode</th>
-                <th className="py-2.5 px-2">No. HP</th>
-                <th className="py-2.5 px-2">Nomor Rumah & NIK</th>
-                <th className="py-2.5 px-2">Aksi</th>
+              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                <th className="py-2.5 px-3 font-semibold">Nama & Kode</th>
+                <th className="py-2.5 px-3 font-semibold">No. HP</th>
+                <th className="py-2.5 px-3 font-semibold">Nomor Rumah & NIK</th>
+                <th className="py-2.5 px-3 font-semibold">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {items.map((w) => (
-                <tr key={w.id} className="hover:bg-slate-50">
-                  <td className="py-2.5 px-2">
+                <tr key={w.id} className="hover:bg-slate-50 transition">
+                  <td className="py-2.5 px-3">
                     <div className="font-bold text-[#0F2937]">
                       {w.namalengkap}
                     </div>
@@ -293,11 +352,13 @@ export function AdminWargaTab() {
                       {w.kodewarga} • {w.jeniskelamin}
                     </div>
                   </td>
-                  <td className="py-2.5 px-2 font-mono text-xs text-[#0E909C] font-semibold">
+                  <td className="py-2.5 px-3 font-mono text-xs text-[#0E909C] font-semibold whitespace-nowrap">
                     {w.nohp}
                   </td>
-                  <td className="py-2.5 px-2 text-xs text-slate-600">
-                    <div className="font-medium text-[#0F2937]">{w.alamatblok}</div>
+                  <td className="py-2.5 px-3 text-xs text-slate-600">
+                    <div className="font-medium text-[#0F2937]">
+                      {w.alamatblok}
+                    </div>
                     <div className="font-mono text-[11px] text-slate-500">
                       NIK: {w.nik || "-"}
                     </div>
@@ -305,7 +366,7 @@ export function AdminWargaTab() {
                       KK: {w.nokk || "-"}
                     </div>
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-3">
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
@@ -323,18 +384,20 @@ export function AdminWargaTab() {
                             statusaktif: w.statusaktif,
                           });
                         }}
-                        className="p-1.5 rounded-lg bg-cyan-50 text-[#0E909C] hover:bg-cyan-100"
+                        className="w-8 h-8 rounded-lg bg-cyan-50 text-[#0E909C] hover:bg-cyan-100 inline-flex items-center justify-center"
+                        aria-label={`Edit ${w.namalengkap}`}
                         title="Edit"
                       >
-                        <Edit3 className="w-3.5 h-3.5" />
+                        <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDelete(w)}
-                        className="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"
+                        className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 inline-flex items-center justify-center"
+                        aria-label={`Hapus ${w.namalengkap}`}
                         title="Hapus"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     </div>
                   </td>
@@ -361,7 +424,7 @@ export function AdminWargaTab() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="px-3 py-1 rounded border disabled:opacity-40"
+                className="px-3 py-1.5 rounded-lg border border-slate-200 disabled:opacity-40"
               >
                 Prev
               </button>
@@ -369,7 +432,7 @@ export function AdminWargaTab() {
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="px-3 py-1 rounded border disabled:opacity-40"
+                className="px-3 py-1.5 rounded-lg border border-slate-200 disabled:opacity-40"
               >
                 Next
               </button>
@@ -420,7 +483,8 @@ export function AdminArisanTab() {
   const handleKocok = async () => {
     setSpinning(true);
     setLastResult(null);
-    const pool = pesertaNames.length > 0 ? pesertaNames : ["Mengacak Peserta..."];
+    const pool =
+      pesertaNames.length > 0 ? pesertaNames : ["Mengacak Peserta..."];
     const timer = setInterval(() => {
       setPreviewWinner(pool[Math.floor(Math.random() * pool.length)]);
     }, 85);
@@ -448,7 +512,10 @@ export function AdminArisanTab() {
       setCatatan("");
       await loadArisan();
     } catch (err) {
-      showToast(err instanceof Error ? err.message : "Gagal kocok arisan.", "error");
+      showToast(
+        err instanceof Error ? err.message : "Gagal kocok arisan.",
+        "error"
+      );
     } finally {
       clearInterval(timer);
       setSpinning(false);
@@ -470,8 +537,8 @@ export function AdminArisanTab() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-5 soft-card rounded-2xl p-6 space-y-5 bg-gradient-to-br from-[#F4FBFB] to-white">
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+      <div className="xl:col-span-5 soft-card rounded-2xl p-6 space-y-5 bg-gradient-to-br from-[#F4FBFB] to-white h-fit">
         <div className="space-y-1">
           <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-bold">
             Putaran Aktif: Ke-{activePutaran}
@@ -479,43 +546,46 @@ export function AdminArisanTab() {
           <h3 className="text-xl font-extrabold text-[#0F2937] pt-1">
             Kocok Arisan & Ketempatan RT
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             Peserta belum menang: <strong>{eligibleCount}</strong> • Belum
             ketempatan: <strong>{eligibleHostCount}</strong>
           </p>
         </div>
 
-        <div className="space-y-3 text-sm">
+        <div className="space-y-3">
           <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">
+            <label htmlFor="arisan-periode" className="field-label">
               Periode Bulan (YYYY-MM)
             </label>
             <input
+              id="arisan-periode"
               value={periodebulan}
               onChange={(e) => setPeriodebulan(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white"
+              className="input-field"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">
+            <label htmlFor="arisan-nominal" className="field-label">
               Total Nominal Arisan (Rp)
             </label>
             <input
+              id="arisan-nominal"
               type="number"
               value={nominalarisan}
               onChange={(e) => setNominalarisan(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white"
+              className="input-field"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">
+            <label htmlFor="arisan-catatan" className="field-label">
               Catatan Kumpulan (Opsional)
             </label>
             <input
+              id="arisan-catatan"
               value={catatan}
               onChange={(e) => setCatatan(e.target.value)}
               placeholder="Misal: Kumpulan jam 19.30 WIB"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white"
+              className="input-field"
             />
           </div>
         </div>
@@ -530,7 +600,8 @@ export function AdminArisanTab() {
         {lastResult && !spinning && (
           <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1.5 text-sm">
             <div className="flex items-center gap-1.5 text-emerald-700 font-bold text-xs">
-              <Sparkles className="w-4 h-4" /> Hasil Undian Tersimpan!
+              <Sparkles className="w-4 h-4" aria-hidden="true" /> Hasil Undian
+              Tersimpan!
             </div>
             <div>
               Pemenang Arisan:{" "}
@@ -551,9 +622,9 @@ export function AdminArisanTab() {
           type="button"
           disabled={spinning}
           onClick={handleKocok}
-          className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white font-bold text-sm shadow-md disabled:opacity-60 transition"
+          className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] py-3 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white font-bold text-sm shadow-md disabled:opacity-60 transition"
         >
-          <Shuffle className="w-4 h-4" />
+          <Shuffle className="w-4 h-4" aria-hidden="true" />
           <span>
             {spinning
               ? "Sedang Mengocok..."
@@ -562,46 +633,47 @@ export function AdminArisanTab() {
         </button>
       </div>
 
-      <div className="lg:col-span-7 soft-card rounded-2xl p-6 space-y-4">
+      <div className="xl:col-span-7 soft-card rounded-2xl p-6 space-y-4">
         <h3 className="font-bold text-[#0F2937]">
           Riwayat Hasil Arisan RT ({history.length})
         </h3>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+        <div className="table-frame">
+          <table className="fluid-table w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-slate-500">
-                <th className="py-2.5 px-2">Putaran / Periode</th>
-                <th className="py-2.5 px-2">Pemenang</th>
-                <th className="py-2.5 px-2">Ketempatan</th>
-                <th className="py-2.5 px-2">Nominal</th>
-                <th className="py-2.5 px-2">Hapus</th>
+              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                <th className="py-2.5 px-3 font-semibold">Putaran / Periode</th>
+                <th className="py-2.5 px-3 font-semibold">Pemenang</th>
+                <th className="py-2.5 px-3 font-semibold">Ketempatan</th>
+                <th className="py-2.5 px-3 font-semibold">Nominal</th>
+                <th className="py-2.5 px-3 font-semibold">Hapus</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {history.map((h) => (
-                <tr key={h.id}>
-                  <td className="py-2.5 px-2">
+                <tr key={h.id} className="hover:bg-slate-50 transition">
+                  <td className="py-2.5 px-3 whitespace-nowrap">
                     <span className="font-bold text-violet-700">
                       P{h.putaran}
                     </span>{" "}
                     • {h.periodebulan}
                   </td>
-                  <td className="py-2.5 px-2 font-bold text-[#0F2937]">
+                  <td className="py-2.5 px-3 font-bold text-[#0F2937]">
                     {h.namapemenang}
                   </td>
-                  <td className="py-2.5 px-2 text-[#0E909C] font-semibold">
+                  <td className="py-2.5 px-3 text-[#0E909C] font-semibold">
                     {h.namaketempatan}
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-3 tabular-nums whitespace-nowrap">
                     {formatRupiah(h.nominalarisan)}
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-3">
                     <button
                       type="button"
                       onClick={() => handleDelete(h)}
-                      className="p-1.5 rounded-lg bg-rose-50 text-rose-600"
+                      aria-label={`Hapus ${h.kodearisan}`}
+                      className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 inline-flex items-center justify-center"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </td>
                 </tr>

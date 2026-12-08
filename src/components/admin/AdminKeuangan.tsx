@@ -109,106 +109,159 @@ export function AdminKasTab() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-4 soft-card rounded-2xl p-5 space-y-4 h-fit">
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+      <div className="xl:col-span-5 soft-card rounded-2xl p-5 space-y-4 h-fit">
         <div>
-          <span className="text-xs font-bold text-[#0E909C]">
+          <span className="text-xs font-bold text-[#0E909C] tabular-nums">
             Saldo Kas Aktif: {formatRupiah(saldo)}
           </span>
           <h3 className="font-bold text-[#0F2937] text-lg">
             Catat APB-RT / Kas RT
           </h3>
         </div>
-        <form onSubmit={handleSubmit} className="space-y-3 text-sm">
-          <input
-            type="date"
-            value={form.tanggal}
-            onChange={(e) => setForm({ ...form, tanggal: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
-          />
-          <select
-            value={form.jenis}
-            onChange={(e) => setForm({ ...form, jenis: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white"
-          >
-            <option value="Pemasukan">Pemasukan</option>
-            <option value="Pengeluaran">Pengeluaran</option>
-          </select>
-          <input
-            required
-            placeholder="Pos Anggaran / Kategori *"
-            value={form.kategori}
-            onChange={(e) => setForm({ ...form, kategori: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
-          />
-          <textarea
-            required
-            rows={2}
-            placeholder="Uraian Transaksi / Kegiatan *"
-            value={form.uraian}
-            onChange={(e) => setForm({ ...form, uraian: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
-          />
-          <div className="grid grid-cols-2 gap-2">
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="kas-tgl" className="field-label">
+                Tanggal
+              </label>
+              <input
+                id="kas-tgl"
+                type="date"
+                value={form.tanggal}
+                onChange={(e) => setForm({ ...form, tanggal: e.target.value })}
+                className="input-field"
+              />
+            </div>
+            <div>
+              <label htmlFor="kas-jenis" className="field-label">
+                Jenis Transaksi
+              </label>
+              <select
+                id="kas-jenis"
+                value={form.jenis}
+                onChange={(e) => setForm({ ...form, jenis: e.target.value })}
+                className="input-field"
+              >
+                <option value="Pemasukan">Pemasukan</option>
+                <option value="Pengeluaran">Pengeluaran</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="kas-kategori" className="field-label">
+              Pos Anggaran / Kategori *
+            </label>
             <input
+              id="kas-kategori"
               required
-              type="number"
-              placeholder="Nominal (Rp) *"
-              value={form.nominal}
-              onChange={(e) => setForm({ ...form, nominal: e.target.value })}
-              className="px-3 py-2 rounded-xl border border-slate-200"
-            />
-            <input
-              type="number"
-              placeholder="Pagu APB-RT"
-              value={form.anggaranrencana}
-              onChange={(e) =>
-                setForm({ ...form, anggaranrencana: e.target.value })
-              }
-              className="px-3 py-2 rounded-xl border border-slate-200"
+              placeholder="Misal: Swadaya Warga / Kebersihan"
+              value={form.kategori}
+              onChange={(e) => setForm({ ...form, kategori: e.target.value })}
+              className="input-field"
             />
           </div>
-          <input
-            placeholder="Link Lampiran LPJ / Nota (opsional)"
-            value={form.lampiranurl}
-            onChange={(e) => setForm({ ...form, lampiranurl: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
-          />
+
+          <div>
+            <label htmlFor="kas-uraian" className="field-label">
+              Uraian Transaksi / Kegiatan *
+            </label>
+            <textarea
+              id="kas-uraian"
+              required
+              rows={2}
+              placeholder="Keterangan detail penggunaan atau sumber dana"
+              value={form.uraian}
+              onChange={(e) => setForm({ ...form, uraian: e.target.value })}
+              className="input-field py-2"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="kas-nominal" className="field-label">
+                Nominal (Rp) *
+              </label>
+              <input
+                id="kas-nominal"
+                required
+                type="number"
+                placeholder="0"
+                value={form.nominal}
+                onChange={(e) => setForm({ ...form, nominal: e.target.value })}
+                className="input-field"
+              />
+            </div>
+            <div>
+              <label htmlFor="kas-pagu" className="field-label">
+                Pagu APB-RT (Rp)
+              </label>
+              <input
+                id="kas-pagu"
+                type="number"
+                placeholder="Opsional"
+                value={form.anggaranrencana}
+                onChange={(e) =>
+                  setForm({ ...form, anggaranrencana: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="kas-lampiran" className="field-label">
+              Link Lampiran LPJ / Nota (Opsional)
+            </label>
+            <input
+              id="kas-lampiran"
+              placeholder="https://..."
+              value={form.lampiranurl}
+              onChange={(e) =>
+                setForm({ ...form, lampiranurl: e.target.value })
+              }
+              className="input-field"
+            />
+          </div>
+
           <button
             type="submit"
             disabled={saving}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white font-semibold disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 min-h-[42px] py-2.5 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white text-sm font-semibold disabled:opacity-60 transition"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4" aria-hidden="true" />
             <span>{saving ? "Menyimpan..." : "Simpan Transaksi Kas"}</span>
           </button>
         </form>
       </div>
 
-      <div className="lg:col-span-8 soft-card rounded-2xl p-5 space-y-4">
+      <div className="xl:col-span-7 soft-card rounded-2xl p-5 space-y-4">
         <h3 className="font-bold text-[#0F2937]">Riwayat Jurnal Kas RT</h3>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+        <div className="table-frame">
+          <table className="fluid-table w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-slate-500">
-                <th className="py-2.5 px-2">Kode & Tgl</th>
-                <th className="py-2.5 px-2">Pos & Uraian</th>
-                <th className="py-2.5 px-2 text-right">Nominal</th>
-                <th className="py-2.5 px-2">Aksi</th>
+              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                <th className="py-2.5 px-3 font-semibold">Kode & Tgl</th>
+                <th className="py-2.5 px-3 font-semibold">Pos & Uraian</th>
+                <th className="py-2.5 px-3 font-semibold text-right">Nominal</th>
+                <th className="py-2.5 px-3 font-semibold">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {items.map((k) => (
-                <tr key={k.id}>
-                  <td className="py-2.5 px-2">
+                <tr key={k.id} className="hover:bg-slate-50 transition">
+                  <td className="py-2.5 px-3 whitespace-nowrap">
                     <div className="font-mono font-bold text-xs">
                       {k.kodekas}
                     </div>
-                    <div className="text-[11px] text-slate-500">{k.tanggal}</div>
+                    <div className="text-[11px] text-slate-500">
+                      {k.tanggal}
+                    </div>
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-3">
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap ${
                         k.jenis === "Pemasukan"
                           ? "bg-emerald-50 text-emerald-700"
                           : "bg-rose-50 text-rose-700"
@@ -221,7 +274,7 @@ export function AdminKasTab() {
                     </div>
                   </td>
                   <td
-                    className={`py-2.5 px-2 text-right font-bold whitespace-nowrap ${
+                    className={`py-2.5 px-3 text-right font-bold whitespace-nowrap tabular-nums ${
                       k.jenis === "Pemasukan"
                         ? "text-emerald-700"
                         : "text-rose-700"
@@ -229,13 +282,14 @@ export function AdminKasTab() {
                   >
                     {formatRupiah(k.nominal)}
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-3">
                     <button
                       type="button"
                       onClick={() => handleDelete(k)}
-                      className="p-1.5 rounded-lg bg-rose-50 text-rose-600"
+                      aria-label={`Hapus ${k.kodekas}`}
+                      className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 inline-flex items-center justify-center"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </td>
                 </tr>
@@ -331,92 +385,125 @@ export function AdminIuranTab() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-4 soft-card rounded-2xl p-5 space-y-4 h-fit">
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+      <div className="xl:col-span-5 soft-card rounded-2xl p-5 space-y-4 h-fit">
         <h3 className="font-bold text-[#0F2937] text-lg">
           Catat Iuran Warga (Auto-Sync Kas RT)
         </h3>
-        <form onSubmit={handleAdd} className="space-y-3 text-sm">
-          <div className="grid grid-cols-2 gap-2">
+        <form onSubmit={handleAdd} className="space-y-3">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="iuran-bulan" className="field-label">
+                Bulan
+              </label>
+              <select
+                id="iuran-bulan"
+                value={bulan}
+                onChange={(e) => setBulan(Number(e.target.value))}
+                className="input-field"
+              >
+                {NAMA_BULAN.map((n, idx) => (
+                  <option key={n} value={idx + 1}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="iuran-tahun" className="field-label">
+                Tahun
+              </label>
+              <select
+                id="iuran-tahun"
+                value={tahun}
+                onChange={(e) => setTahun(Number(e.target.value))}
+                className="input-field"
+              >
+                {[2025, 2026, 2027].map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="iuran-warga" className="field-label">
+              Pilih Warga *
+            </label>
             <select
-              value={bulan}
-              onChange={(e) => setBulan(Number(e.target.value))}
-              className="px-3 py-2 rounded-xl border border-slate-200 bg-white"
+              id="iuran-warga"
+              required
+              value={selectedWargaId}
+              onChange={(e) => setSelectedWargaId(e.target.value)}
+              className="input-field"
             >
-              {NAMA_BULAN.map((n, idx) => (
-                <option key={n} value={idx + 1}>
-                  {n}
-                </option>
-              ))}
-            </select>
-            <select
-              value={tahun}
-              onChange={(e) => setTahun(Number(e.target.value))}
-              className="px-3 py-2 rounded-xl border border-slate-200 bg-white"
-            >
-              {[2025, 2026, 2027].map((y) => (
-                <option key={y} value={y}>
-                  {y}
+              <option value="">-- Pilih Warga --</option>
+              {wargaOptions.map((w) => (
+                <option key={w.id} value={w.id}>
+                  {w.namalengkap} ({w.alamatblok})
                 </option>
               ))}
             </select>
           </div>
-          <select
-            required
-            value={selectedWargaId}
-            onChange={(e) => setSelectedWargaId(e.target.value)}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white"
-          >
-            <option value="">-- Pilih Warga --</option>
-            {wargaOptions.map((w) => (
-              <option key={w.id} value={w.id}>
-                {w.namalengkap} ({w.alamatblok})
-              </option>
-            ))}
-          </select>
-          <input
-            type="number"
-            value={nominal}
-            onChange={(e) => setNominal(e.target.value)}
-            placeholder="Nominal Iuran (Rp)"
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
-          />
-          <select
-            value={statusbayar}
-            onChange={(e) => setStatusbayar(e.target.value)}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white"
-          >
-            <option value="Lunas">Lunas (Masuk ke Pemasukan Kas RT)</option>
-            <option value="Belum Lunas">Belum Lunas (Tagihan)</option>
-          </select>
+
+          <div>
+            <label htmlFor="iuran-nominal" className="field-label">
+              Nominal Iuran (Rp)
+            </label>
+            <input
+              id="iuran-nominal"
+              type="number"
+              value={nominal}
+              onChange={(e) => setNominal(e.target.value)}
+              className="input-field"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="iuran-status" className="field-label">
+              Status Pembayaran
+            </label>
+            <select
+              id="iuran-status"
+              value={statusbayar}
+              onChange={(e) => setStatusbayar(e.target.value)}
+              className="input-field"
+            >
+              <option value="Lunas">Lunas (Masuk ke Pemasukan Kas RT)</option>
+              <option value="Belum Lunas">Belum Lunas (Tagihan)</option>
+            </select>
+          </div>
+
           <button
             type="submit"
             disabled={saving}
-            className="w-full py-2.5 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white font-semibold disabled:opacity-60"
+            className="w-full min-h-[42px] py-2.5 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white text-sm font-semibold disabled:opacity-60 transition"
           >
             {saving ? "Memproses..." : "Simpan Iuran"}
           </button>
         </form>
       </div>
 
-      <div className="lg:col-span-8 soft-card rounded-2xl p-5 space-y-4">
+      <div className="xl:col-span-7 soft-card rounded-2xl p-5 space-y-4">
         <h3 className="font-bold text-[#0F2937]">
           Daftar Iuran {NAMA_BULAN[bulan - 1]} {tahun}
         </h3>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+        <div className="table-frame">
+          <table className="fluid-table w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-slate-500">
-                <th className="py-2.5 px-2">Warga</th>
-                <th className="py-2.5 px-2">Nominal</th>
-                <th className="py-2.5 px-2">Status & Ref Kas</th>
-                <th className="py-2.5 px-2">Ubah Cepat</th>
+              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                <th className="py-2.5 px-3 font-semibold">Warga</th>
+                <th className="py-2.5 px-3 font-semibold">Nominal</th>
+                <th className="py-2.5 px-3 font-semibold">Status & Ref Kas</th>
+                <th className="py-2.5 px-3 font-semibold">Ubah Cepat</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {items.map((item) => (
-                <tr key={item.id}>
-                  <td className="py-2.5 px-2">
+                <tr key={item.id} className="hover:bg-slate-50 transition">
+                  <td className="py-2.5 px-3">
                     <div className="font-bold text-[#0F2937]">
                       {item.namawarga}
                     </div>
@@ -424,12 +511,12 @@ export function AdminIuranTab() {
                       {item.kodeiuran}
                     </div>
                   </td>
-                  <td className="py-2.5 px-2 font-semibold">
+                  <td className="py-2.5 px-3 font-semibold tabular-nums whitespace-nowrap">
                     {formatRupiah(item.nominal)}
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-3">
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                      className={`px-2.5 py-0.5 rounded-full text-xs font-bold whitespace-nowrap ${
                         item.statusbayar === "Lunas"
                           ? "bg-emerald-50 text-emerald-700"
                           : "bg-amber-50 text-amber-700"
@@ -443,13 +530,16 @@ export function AdminIuranTab() {
                       </div>
                     )}
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-3">
                     <button
                       type="button"
                       onClick={() => toggleStatus(item)}
-                      className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 hover:bg-[#E8F7F9] text-xs font-semibold text-[#0F2937]"
+                      className="inline-flex items-center gap-1 min-h-[34px] px-3 py-1 rounded-full bg-slate-100 hover:bg-[#E8F7F9] text-xs font-semibold text-[#0F2937] whitespace-nowrap transition"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0E909C]" />
+                      <CheckCircle2
+                        className="w-3.5 h-3.5 text-[#0E909C]"
+                        aria-hidden="true"
+                      />
                       {item.statusbayar === "Lunas"
                         ? "Batalkan Lunas"
                         : "Tandai Lunas"}

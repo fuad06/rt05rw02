@@ -24,10 +24,12 @@ import { fetchWithCache } from "@/lib/client-cache";
 import { formatRupiah, formatTanggalIndo } from "@/lib/format";
 
 interface HomeResponse {
-  profil: (PortalProfilShort & {
-    visi: string;
-    tipologi: string;
-  }) | null;
+  profil:
+    | (PortalProfilShort & {
+        visi: string;
+        tipologi: string;
+      })
+    | null;
   pengurus: {
     id: number;
     nama: string;
@@ -149,23 +151,23 @@ export default function HomePage() {
 
   return (
     <PortalShell profil={data?.profil}>
-      {/* Hero Section with soft ice-teal atmospheric backdrop matching reference */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#F2FBFC] via-[#F7FCFD] to-white pt-10 pb-20 sm:pt-14 sm:pb-24">
+      {/* Hero Section with soft ice-teal atmospheric backdrop */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#EFF9FB] via-[#F6FCFD] to-white pt-10 pb-22 sm:pt-16 sm:pb-28">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.22em] text-slate-500 uppercase">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-cyan-200/80 shadow-2xs text-[11px] font-bold tracking-[0.2em] text-slate-600 uppercase">
                 <span>Guyub</span>
-                <span className="text-[#0E909C]">•</span>
+                <span className="text-[#0E909C]" aria-hidden="true">•</span>
                 <span>Transparan</span>
-                <span className="text-[#0E909C]">•</span>
+                <span className="text-[#0E909C]" aria-hidden="true">•</span>
                 <span>Melayani</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-[#0F2937]">
                 Portal Warga
-                <span className="block text-[#0E909C]">
+                <span className="block text-[#0E909C] mt-1">
                   RT 05 RW 02 Digital
                 </span>
               </h1>
@@ -179,17 +181,17 @@ export default function HomePage() {
                 warga, kocok arisan, serta penyaluran aspirasi lingkungan.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/layanan"
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white font-semibold text-sm shadow-md shadow-cyan-900/10 transition"
+                  className="inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white font-semibold text-sm shadow-md shadow-cyan-900/15 transition"
                 >
                   <span>Ajukan Surat & Layanan</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/keuangan"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border border-slate-200 hover:border-[#0E909C] text-[#0F2937] font-semibold text-sm transition"
+                  className="inline-flex items-center gap-2 min-h-[46px] px-6 py-3 rounded-full bg-white border border-slate-200 hover:border-[#0E909C] text-[#0F2937] font-semibold text-sm shadow-2xs transition"
                 >
                   <span>Lihat Kas & Iuran</span>
                 </Link>
@@ -204,7 +206,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Floating 4-Column Stat Strip Card matching reference */}
+      {/* Floating 4-Column Stat Strip Card */}
       <section className="relative z-10 -mt-12 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto bg-white rounded-3xl shadow-[0_20px_50px_-15px_rgba(15,41,55,0.12)] border border-slate-100 px-5 py-6 sm:px-8 sm:py-7">
           {error ? (
@@ -215,19 +217,23 @@ export default function HomePage() {
                 onClick={() => loadHome(true)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 font-semibold"
               >
-                <RefreshCw className="w-4 h-4" /> Coba Lagi
+                <RefreshCw className="w-4 h-4" aria-hidden="true" /> Coba Lagi
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-slate-100">
               <div className="flex items-center gap-3.5 lg:pr-5">
-                <div className="w-12 h-12 rounded-full bg-[#E6F7F9] flex items-center justify-center text-[#0E909C] shrink-0">
-                  <Users className="w-5 h-5" />
+                <div className="w-12 h-12 rounded-full bg-[#E6F7F9] ring-4 ring-[#F3FBFC] flex items-center justify-center text-[#0E909C] shrink-0">
+                  <Users className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-extrabold text-[#0F2937]">
-                    {loading ? "..." : `${m?.totalWarga ?? 0}`}
-                  </div>
+                  {loading ? (
+                    <div className="h-7 w-12 rounded-lg bg-slate-200/70 animate-pulse mb-1" />
+                  ) : (
+                    <div className="text-xl sm:text-2xl font-extrabold text-[#0F2937] tabular-nums">
+                      {m?.totalWarga ?? 0}
+                    </div>
+                  )}
                   <div className="text-xs font-medium text-slate-500">
                     Warga Terdaftar
                   </div>
@@ -235,13 +241,17 @@ export default function HomePage() {
               </div>
 
               <div className="flex items-center gap-3.5 lg:px-5">
-                <div className="w-12 h-12 rounded-full bg-[#E6F7F9] flex items-center justify-center text-[#0E909C] shrink-0">
-                  <HomeIcon className="w-5 h-5" />
+                <div className="w-12 h-12 rounded-full bg-[#E6F7F9] ring-4 ring-[#F3FBFC] flex items-center justify-center text-[#0E909C] shrink-0">
+                  <HomeIcon className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-extrabold text-[#0F2937]">
-                    {loading ? "..." : `${m?.totalKK ?? 0}`}
-                  </div>
+                  {loading ? (
+                    <div className="h-7 w-12 rounded-lg bg-slate-200/70 animate-pulse mb-1" />
+                  ) : (
+                    <div className="text-xl sm:text-2xl font-extrabold text-[#0F2937] tabular-nums">
+                      {m?.totalKK ?? 0}
+                    </div>
+                  )}
                   <div className="text-xs font-medium text-slate-500">
                     Kepala Keluarga
                   </div>
@@ -249,13 +259,17 @@ export default function HomePage() {
               </div>
 
               <div className="flex items-center gap-3.5 lg:px-5">
-                <div className="w-12 h-12 rounded-full bg-[#E6F7F9] flex items-center justify-center text-[#0E909C] shrink-0">
-                  <Landmark className="w-5 h-5" />
+                <div className="w-12 h-12 rounded-full bg-[#E6F7F9] ring-4 ring-[#F3FBFC] flex items-center justify-center text-[#0E909C] shrink-0">
+                  <Landmark className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <div>
-                  <div className="text-base sm:text-lg font-extrabold text-[#0F2937] leading-tight">
-                    {loading ? "..." : formatRupiah(m?.saldoKas ?? 0)}
-                  </div>
+                <div className="min-w-0">
+                  {loading ? (
+                    <div className="h-6 w-24 rounded-lg bg-slate-200/70 animate-pulse mb-1" />
+                  ) : (
+                    <div className="text-base sm:text-lg font-extrabold text-[#0F2937] leading-tight tabular-nums">
+                      {formatRupiah(m?.saldoKas ?? 0)}
+                    </div>
+                  )}
                   <div className="text-xs font-medium text-slate-500">
                     Saldo Kas RT
                   </div>
@@ -263,15 +277,17 @@ export default function HomePage() {
               </div>
 
               <div className="flex items-center gap-3.5 lg:pl-5">
-                <div className="w-12 h-12 rounded-full bg-[#E6F7F9] flex items-center justify-center text-[#0E909C] shrink-0">
-                  <FileText className="w-5 h-5" />
+                <div className="w-12 h-12 rounded-full bg-[#E6F7F9] ring-4 ring-[#F3FBFC] flex items-center justify-center text-[#0E909C] shrink-0">
+                  <FileText className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-extrabold text-[#0F2937]">
-                    {loading
-                      ? "..."
-                      : `${(m?.agendaMendatang ?? 0) + (m?.suratSelesai ?? 0)}`}
-                  </div>
+                  {loading ? (
+                    <div className="h-7 w-12 rounded-lg bg-slate-200/70 animate-pulse mb-1" />
+                  ) : (
+                    <div className="text-xl sm:text-2xl font-extrabold text-[#0F2937] tabular-nums">
+                      {(m?.agendaMendatang ?? 0) + (m?.suratSelesai ?? 0)}
+                    </div>
+                  )}
                   <div className="text-xs font-medium text-slate-500">
                     Agenda & Surat Selesai
                   </div>
@@ -282,10 +298,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Main Feature Grid 2x3 matching reference */}
+      {/* Main Feature Grid 2x3 */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-10">
         <div className="text-center max-w-2xl mx-auto space-y-2.5">
-          <p className="text-xs font-bold tracking-[0.2em] text-slate-400 uppercase">
+          <p className="text-xs font-bold tracking-[0.2em] text-slate-500 uppercase">
             Layanan & Transparansi RT 05 RW 02
           </p>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F2937] leading-tight">
@@ -294,7 +310,7 @@ export default function HomePage() {
               Dalam Satu Portal Warga
             </span>
           </h2>
-          <p className="text-sm sm:text-base text-slate-500 pt-1">
+          <p className="text-sm sm:text-base text-slate-600 pt-1">
             Akses profil wilayah, laporan keuangan kas & iuran, hasil arisan,
             berita kegiatan, hingga surat pengantar resmi dengan mudah.
           </p>
@@ -307,26 +323,26 @@ export default function HomePage() {
               <Link
                 key={card.title}
                 href={card.href}
-                className="soft-card group rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1"
+                className="soft-card group rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1 hover:border-[#BEE8EE]"
               >
                 <div className="flex items-start gap-4">
                   <div
-                    className={`w-12 h-12 rounded-xl ${card.iconBg} ${card.iconColor} flex items-center justify-center shrink-0 shadow-xs`}
+                    className={`w-12 h-12 rounded-xl ${card.iconBg} ${card.iconColor} flex items-center justify-center shrink-0 shadow-2xs`}
                   >
-                    <Icon className="w-6 h-6" />
+                    <Icon className="w-6 h-6" aria-hidden="true" />
                   </div>
                   <div className="space-y-1.5">
                     <h3 className="text-base font-bold text-[#0F2937] group-hover:text-[#0E909C] transition">
                       {card.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {card.desc}
                     </p>
                   </div>
                 </div>
                 <div className="mt-5 flex justify-end">
-                  <span className="w-8 h-8 rounded-full bg-[#E8F7F9] text-[#0E909C] group-hover:bg-[#0E909C] group-hover:text-white inline-flex items-center justify-center transition">
-                    <ChevronRight className="w-4 h-4" />
+                  <span className="w-9 h-9 rounded-full bg-[#E8F7F9] text-[#0E909C] group-hover:bg-[#0E909C] group-hover:text-white inline-flex items-center justify-center transition">
+                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
                   </span>
                 </div>
               </Link>
@@ -335,7 +351,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Live Highlight Strip: Berita Terbaru, Agenda Mendatang, & Arisan Terakhir */}
+      {/* Live Highlight Strip */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Berita Terbaru */}
@@ -343,7 +359,7 @@ export default function HomePage() {
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0E909C]">
-                  <Newspaper className="w-4 h-4" /> Berita & Pengumuman
+                  <Newspaper className="w-4 h-4" aria-hidden="true" /> Berita & Pengumuman
                 </span>
                 <Link
                   href="/informasi"
@@ -354,19 +370,22 @@ export default function HomePage() {
               </div>
               <div className="space-y-3">
                 {loading && (
-                  <p className="text-sm text-slate-400">Memuat berita...</p>
+                  <div className="space-y-3">
+                    <div className="h-16 rounded-xl bg-slate-100 animate-pulse" />
+                    <div className="h-16 rounded-xl bg-slate-100 animate-pulse" />
+                  </div>
                 )}
                 {!loading && (!data?.latestBerita || data.latestBerita.length === 0) && (
-                  <p className="text-sm text-slate-400">Belum ada berita.</p>
+                  <p className="text-sm text-slate-500">Belum ada berita.</p>
                 )}
                 {data?.latestBerita?.map((b) => (
                   <div
                     key={b.id}
-                    className="p-3 rounded-xl bg-slate-50/80 border border-slate-100"
+                    className="p-3.5 rounded-xl bg-slate-50/90 border border-slate-100"
                   >
                     <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#0E909C]">
-                      <span>{b.kategori}</span>
-                      <span className="text-slate-400">
+                      <span className="whitespace-nowrap">{b.kategori}</span>
+                      <span className="text-slate-500">
                         {formatTanggalIndo(b.tanggalterbit)}
                       </span>
                     </div>
@@ -383,36 +402,39 @@ export default function HomePage() {
           <div className="soft-card rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
-                  <CalendarDays className="w-4 h-4" /> Agenda Kegiatan RT
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700">
+                  <CalendarDays className="w-4 h-4" aria-hidden="true" /> Agenda Kegiatan RT
                 </span>
                 <Link
                   href="/informasi?tab=agenda"
-                  className="text-xs font-semibold text-slate-500 hover:text-emerald-600"
+                  className="text-xs font-semibold text-slate-500 hover:text-emerald-700"
                 >
                   Jadwal →
                 </Link>
               </div>
               <div className="space-y-3">
                 {loading && (
-                  <p className="text-sm text-slate-400">Memuat agenda...</p>
+                  <div className="space-y-3">
+                    <div className="h-16 rounded-xl bg-slate-100 animate-pulse" />
+                    <div className="h-16 rounded-xl bg-slate-100 animate-pulse" />
+                  </div>
                 )}
                 {!loading && (!data?.latestAgenda || data.latestAgenda.length === 0) && (
-                  <p className="text-sm text-slate-400">Belum ada agenda.</p>
+                  <p className="text-sm text-slate-500">Belum ada agenda.</p>
                 )}
                 {data?.latestAgenda?.map((a) => (
                   <div
                     key={a.id}
-                    className="p-3 rounded-xl bg-emerald-50/50 border border-emerald-100"
+                    className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100"
                   >
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-700">
-                      <span>{a.kategori}</span>
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-800">
+                      <span className="whitespace-nowrap">{a.kategori}</span>
                       <span>{formatTanggalIndo(a.tanggal)}</span>
                     </div>
                     <h4 className="mt-1 text-sm font-bold text-[#0F2937] leading-snug">
                       {a.judul}
                     </h4>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-slate-600">
                       {a.waktu} • {a.lokasi}
                     </p>
                   </div>
@@ -425,19 +447,21 @@ export default function HomePage() {
           <div className="soft-card rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-600">
-                  <Shuffle className="w-4 h-4" /> Info Arisan & Ketempatan
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-700">
+                  <Shuffle className="w-4 h-4" aria-hidden="true" /> Info Arisan & Ketempatan
                 </span>
                 <Link
                   href="/keuangan?tab=arisan"
-                  className="text-xs font-semibold text-slate-500 hover:text-violet-600"
+                  className="text-xs font-semibold text-slate-500 hover:text-violet-700"
                 >
                   Detail →
                 </Link>
               </div>
-              {data?.latestArisan ? (
+              {loading ? (
+                <div className="h-28 rounded-2xl bg-slate-100 animate-pulse" />
+              ) : data?.latestArisan ? (
                 <div className="p-4 rounded-2xl bg-gradient-to-br from-violet-50 to-cyan-50 border border-violet-100 space-y-2.5">
-                  <div className="text-xs font-bold text-violet-700">
+                  <div className="text-xs font-bold text-violet-800">
                     Putaran {data.latestArisan.putaran} • Periode{" "}
                     {data.latestArisan.periodebulan}
                   </div>
@@ -459,7 +483,7 @@ export default function HomePage() {
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-slate-400">
+                <p className="text-sm text-slate-500">
                   Belum ada riwayat kocok arisan.
                 </p>
               )}
@@ -471,12 +495,12 @@ export default function HomePage() {
                 {data?.pengurus?.slice(0, 3).map((p) => (
                   <div
                     key={p.id}
-                    className="flex items-center justify-between text-xs sm:text-sm"
+                    className="flex items-center justify-between gap-2 text-xs sm:text-sm"
                   >
                     <span className="font-semibold text-[#0F2937]">
                       {p.nama}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold whitespace-nowrap">
                       {p.jabatan}
                     </span>
                   </div>
@@ -487,10 +511,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Bottom CTA Banner Card matching reference image */}
+      {/* Bottom CTA Banner Card */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
         <div className="rounded-3xl bg-gradient-to-r from-[#E3F6F8] via-[#ECF9FB] to-[#E5F7F9] border border-[#CDECF0] p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center shadow-sm">
-          {/* Left Mini Portal Preview Graphic */}
           <div className="md:col-span-5 flex justify-center">
             <div className="w-full max-w-[280px] bg-white rounded-2xl shadow-lg border border-slate-100 p-4 transform -rotate-2">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2 mb-3">
@@ -516,7 +539,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right CTA Text */}
           <div className="md:col-span-7 space-y-3 text-center md:text-left">
             <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F2937]">
               Punya Saran atau{" "}
@@ -530,10 +552,10 @@ export default function HomePage() {
             <div className="pt-1 flex flex-wrap justify-center md:justify-start gap-3">
               <Link
                 href="/layanan?tab=aspirasi"
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white border border-[#0E909C] text-[#0F2937] hover:bg-[#0E909C] hover:text-white font-semibold text-sm shadow-xs transition"
+                className="inline-flex items-center gap-2.5 min-h-[44px] px-6 py-3 rounded-full bg-white border border-[#0E909C] text-[#0F2937] hover:bg-[#0E909C] hover:text-white font-semibold text-sm shadow-2xs transition"
               >
                 <span>Buka Pojok Warga & Aspirasi</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
           </div>

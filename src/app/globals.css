@@ -3,9 +3,11 @@
 :root {
   --background: #ffffff;
   --foreground: #0f2937;
-  --teal-primary: #0e909c;
-  --teal-dark: #0b7480;
-  --ice-bg: #eef9fb;
+  --color-primary: #0e909c;
+  --color-primary-dark: #0b7480;
+  --color-navy: #0f2937;
+  --surface-ice: #eef9fb;
+  --border-subtle: #e2eef1;
 }
 
 @theme inline {
@@ -22,17 +24,95 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+/* Interactive cursor & accessible focus indicators */
+button:not(:disabled),
+a[href],
+select:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .soft-card {
   background: #ffffff;
-  border: 1px solid #e6f2f4;
-  box-shadow: 0 12px 32px -12px rgba(15, 41, 55, 0.08);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 30px -14px rgba(15, 41, 55, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .soft-card:hover {
-  box-shadow: 0 18px 38px -12px rgba(14, 144, 156, 0.14);
+  box-shadow: 0 18px 38px -14px rgba(14, 144, 156, 0.14);
+}
+
+.table-frame {
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  overflow-x: auto;
+  background: #ffffff;
+}
+
+.input-field {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  font-size: 0.875rem;
+  color: #0f2937;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(14, 144, 156, 0.16);
+}
+
+.field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 0.35rem;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fluid responsive table typography on mobile (ZettBOT §8.6) */
+@media (max-width: 640px) {
+  .fluid-table th,
+  .fluid-table td {
+    font-size: 0.75rem;
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media print {

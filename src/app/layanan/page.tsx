@@ -13,6 +13,7 @@ import {
   Send,
 } from "lucide-react";
 import { PortalShell } from "@/components/PortalShell";
+import { PageHeader } from "@/components/PageHeader";
 import { useToast } from "@/components/ToastProvider";
 import { fetchWithCache, invalidateCache } from "@/lib/client-cache";
 import {
@@ -95,7 +96,6 @@ function LayananContent() {
       : "surat"
   );
 
-  // Surat Form State
   const [suratForm, setSuratForm] = useState({
     jenissurat: "Surat Pengantar Domisili",
     namapemohon: "",
@@ -114,14 +114,14 @@ function LayananContent() {
   const [cekKode, setCekKode] = useState("");
   const [trackedSurat, setTrackedSurat] = useState<SuratItem | null>(null);
   const [searchingTicket, setSearchingTicket] = useState(false);
-  const [printMode, setPrintMode] = useState<"none" | "surat" | "aspirasi">("none");
+  const [printMode, setPrintMode] = useState<"none" | "surat" | "aspirasi">(
+    "none"
+  );
 
-  // Regulasi State
   const [regulasiList, setRegulasiList] = useState<RegulasiItem[]>([]);
   const [regSearch, setRegSearch] = useState("");
   const [regJenis, setRegJenis] = useState("Semua");
 
-  // Aspirasi State
   const nowParts = getJakartaNowParts();
   const [aspBulan, setAspBulan] = useState(nowParts.monthNum);
   const [aspTahun, setAspTahun] = useState(nowParts.yearNum);
@@ -153,18 +153,21 @@ function LayananContent() {
     setRegulasiList(res.items || []);
   }, [regSearch, regJenis]);
 
-  const loadAspirasi = useCallback(async (force = false) => {
-    const q = new URLSearchParams({
-      bulan: String(aspBulan),
-      tahun: String(aspTahun),
-      kategori: aspKategori,
-    });
-    const res = await fetchWithCache<AspirasiResponse>(
-      `/api/aspirasi?${q.toString()}`,
-      force
-    );
-    setAspData(res);
-  }, [aspBulan, aspTahun, aspKategori]);
+  const loadAspirasi = useCallback(
+    async (force = false) => {
+      const q = new URLSearchParams({
+        bulan: String(aspBulan),
+        tahun: String(aspTahun),
+        kategori: aspKategori,
+      });
+      const res = await fetchWithCache<AspirasiResponse>(
+        `/api/aspirasi?${q.toString()}`,
+        force
+      );
+      setAspData(res);
+    },
+    [aspBulan, aspTahun, aspKategori]
+  );
 
   useEffect(() => {
     loadRegulasi();
@@ -309,16 +312,21 @@ function LayananContent() {
             <tbody>
               <tr>
                 <td className="py-1 w-44">Nama Lengkap</td>
-                <td className="py-1">: <strong>{trackedSurat.namapemohon}</strong></td>
+                <td className="py-1">
+                  : <strong>{trackedSurat.namapemohon}</strong>
+                </td>
               </tr>
               <tr>
                 <td className="py-1">NIK / No. KK</td>
-                <td className="py-1">: {trackedSurat.nik} / {trackedSurat.nokk}</td>
+                <td className="py-1">
+                  : {trackedSurat.nik} / {trackedSurat.nokk}
+                </td>
               </tr>
               <tr>
                 <td className="py-1">Tempat, Tgl Lahir</td>
                 <td className="py-1">
-                  : {trackedSurat.tempatlahir}, {formatTanggalIndo(trackedSurat.tanggallahir)}
+                  : {trackedSurat.tempatlahir},{" "}
+                  {formatTanggalIndo(trackedSurat.tanggallahir)}
                 </td>
               </tr>
               <tr>
@@ -374,10 +382,18 @@ function LayananContent() {
             </p>
           </div>
           <div className="grid grid-cols-4 gap-3 text-xs border p-3 mb-5">
-            <div>Total Aspirasi: <strong>{aspData?.rekap.total ?? 0}</strong></div>
-            <div>Saran: <strong>{aspData?.rekap.saran ?? 0}</strong></div>
-            <div>Pengaduan: <strong>{aspData?.rekap.pengaduan ?? 0}</strong></div>
-            <div>Ide Pembangunan: <strong>{aspData?.rekap.ide ?? 0}</strong></div>
+            <div>
+              Total Aspirasi: <strong>{aspData?.rekap.total ?? 0}</strong>
+            </div>
+            <div>
+              Saran: <strong>{aspData?.rekap.saran ?? 0}</strong>
+            </div>
+            <div>
+              Pengaduan: <strong>{aspData?.rekap.pengaduan ?? 0}</strong>
+            </div>
+            <div>
+              Ide Pembangunan: <strong>{aspData?.rekap.ide ?? 0}</strong>
+            </div>
           </div>
           <table className="w-full text-xs border-collapse border border-black">
             <thead>
@@ -385,8 +401,12 @@ function LayananContent() {
                 <th className="border border-black p-2 text-left">Kode / Tgl</th>
                 <th className="border border-black p-2 text-left">Pengirim</th>
                 <th className="border border-black p-2 text-left">Kategori</th>
-                <th className="border border-black p-2 text-left">Judul & Isi</th>
-                <th className="border border-black p-2 text-left">Status & Tanggapan</th>
+                <th className="border border-black p-2 text-left">
+                  Judul & Isi
+                </th>
+                <th className="border border-black p-2 text-left">
+                  Status & Tanggapan
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -413,60 +433,32 @@ function LayananContent() {
         </div>
       )}
 
-      <div className="no-print bg-gradient-to-b from-[#EFF9FB] to-white py-10 border-b border-slate-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0E909C]">
-            Layanan Administrasi Warga
-          </span>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0F2937]">
-            Surat Online, Regulasi &{" "}
-            <span className="text-[#0E909C]">Pojok Aspirasi</span>
-          </h1>
-          <p className="mt-2 text-slate-600 max-w-2xl text-sm sm:text-base">
-            Ajukan surat pengantar mandiri, akses arsip peraturan/SK RT, atau
-            kirim saran dan ide pembangunan beserta rekap bulanan siap cetak PDF.
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setTab("surat")}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition ${
-                tab === "surat"
-                  ? "bg-[#0E909C] text-white shadow-sm"
-                  : "bg-white border border-slate-200 text-slate-600"
-              }`}
-            >
-              <FileCheck2 className="w-4 h-4" />
-              <span>Layanan Surat Online</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab("regulasi")}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition ${
-                tab === "regulasi"
-                  ? "bg-[#0E909C] text-white shadow-sm"
-                  : "bg-white border border-slate-200 text-slate-600"
-              }`}
-            >
-              <Scale className="w-4 h-4" />
-              <span>Dokumen Regulasi & SK</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab("aspirasi")}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition ${
-                tab === "aspirasi"
-                  ? "bg-[#0E909C] text-white shadow-sm"
-                  : "bg-white border border-slate-200 text-slate-600"
-              }`}
-            >
-              <MessageSquareHeart className="w-4 h-4" />
-              <span>Pojok Warga & Rekap PDF</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        breadcrumbLabel="Layanan & Aspirasi"
+        eyebrow="Layanan Administrasi Warga"
+        title="Surat Online, Regulasi &"
+        accentTitle="Pojok Aspirasi"
+        description="Ajukan surat pengantar mandiri, akses arsip peraturan/SK RT, atau kirim saran dan ide pembangunan beserta rekap bulanan siap cetak PDF."
+        tabs={[
+          {
+            id: "surat",
+            label: "Layanan Surat Online",
+            icon: <FileCheck2 className="w-4 h-4" aria-hidden="true" />,
+          },
+          {
+            id: "regulasi",
+            label: "Dokumen Regulasi & SK",
+            icon: <Scale className="w-4 h-4" aria-hidden="true" />,
+          },
+          {
+            id: "aspirasi",
+            label: "Pojok Warga & Rekap PDF",
+            icon: <MessageSquareHeart className="w-4 h-4" aria-hidden="true" />,
+          },
+        ]}
+        activeTab={tab}
+        onTabChange={(id) => setTab(id as "surat" | "regulasi" | "aspirasi")}
+      />
 
       <div className="no-print max-w-6xl mx-auto px-4 sm:px-6 py-8">
         {/* TAB 1: SURAT ONLINE */}
@@ -479,7 +471,7 @@ function LayananContent() {
               {createdTicket && (
                 <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm space-y-1">
                   <div className="font-bold flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" aria-hidden="true" />
                     Pengajuan Surat Berhasil Diterima!
                   </div>
                   <p>
@@ -494,15 +486,16 @@ function LayananContent() {
 
               <form onSubmit={handleSubmitSurat} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                  <label htmlFor="surat-jenis" className="field-label">
                     Jenis Surat Pengantar *
                   </label>
                   <select
+                    id="surat-jenis"
                     value={suratForm.jenissurat}
                     onChange={(e) =>
                       setSuratForm({ ...suratForm, jenissurat: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"
+                    className="input-field"
                   >
                     <option>Surat Pengantar Domisili</option>
                     <option>Surat Pengantar KTP / KK</option>
@@ -515,10 +508,11 @@ function LayananContent() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                    <label htmlFor="surat-nama" className="field-label">
                       Nama Lengkap Pemohon *
                     </label>
                     <input
+                      id="surat-nama"
                       required
                       value={suratForm.namapemohon}
                       onChange={(e) =>
@@ -527,52 +521,56 @@ function LayananContent() {
                           namapemohon: e.target.value,
                         })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                      className="input-field"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                    <label htmlFor="surat-nik" className="field-label">
                       NIK (16 Digit) *
                     </label>
                     <input
+                      id="surat-nik"
                       required
                       value={suratForm.nik}
                       onChange={(e) =>
                         setSuratForm({ ...suratForm, nik: e.target.value })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                      className="input-field"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                    <label htmlFor="surat-kk" className="field-label">
                       Nomor KK
                     </label>
                     <input
+                      id="surat-kk"
                       value={suratForm.nokk}
                       onChange={(e) =>
                         setSuratForm({ ...suratForm, nokk: e.target.value })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                      className="input-field"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                    <label htmlFor="surat-hp" className="field-label">
                       No. HP / WhatsApp *
                     </label>
                     <input
+                      id="surat-hp"
                       required
                       value={suratForm.nohp}
                       onChange={(e) =>
                         setSuratForm({ ...suratForm, nohp: e.target.value })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                      className="input-field"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                    <label htmlFor="surat-tmplahir" className="field-label">
                       Tempat Lahir
                     </label>
                     <input
+                      id="surat-tmplahir"
                       value={suratForm.tempatlahir}
                       onChange={(e) =>
                         setSuratForm({
@@ -580,14 +578,15 @@ function LayananContent() {
                           tempatlahir: e.target.value,
                         })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                      className="input-field"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                    <label htmlFor="surat-tgllahir" className="field-label">
                       Tanggal Lahir
                     </label>
                     <input
+                      id="surat-tgllahir"
                       type="date"
                       value={suratForm.tanggallahir}
                       onChange={(e) =>
@@ -596,14 +595,15 @@ function LayananContent() {
                           tanggallahir: e.target.value,
                         })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                      className="input-field"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                    <label htmlFor="surat-jk" className="field-label">
                       Jenis Kelamin
                     </label>
                     <select
+                      id="surat-jk"
                       value={suratForm.jeniskelamin}
                       onChange={(e) =>
                         setSuratForm({
@@ -611,17 +611,18 @@ function LayananContent() {
                           jeniskelamin: e.target.value,
                         })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"
+                      className="input-field"
                     >
                       <option value="Laki-laki">Laki-laki</option>
                       <option value="Perempuan">Perempuan</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                    <label htmlFor="surat-pekerjaan" className="field-label">
                       Pekerjaan
                     </label>
                     <input
+                      id="surat-pekerjaan"
                       value={suratForm.pekerjaan}
                       onChange={(e) =>
                         setSuratForm({
@@ -629,49 +630,53 @@ function LayananContent() {
                           pekerjaan: e.target.value,
                         })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                      className="input-field"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                  <label htmlFor="surat-alamat" className="field-label">
                     Alamat Lengkap di RT 05 RW 02 *
                   </label>
                   <input
+                    id="surat-alamat"
                     required
                     value={suratForm.alamat}
                     onChange={(e) =>
                       setSuratForm({ ...suratForm, alamat: e.target.value })
                     }
                     placeholder="Contoh: Blok B No. 08, RT 05 RW 02 Ajibarang Kulon"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                    className="input-field"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                  <label htmlFor="surat-keperluan" className="field-label">
                     Keperluan Pengajuan Surat *
                   </label>
                   <textarea
+                    id="surat-keperluan"
                     required
                     rows={3}
                     value={suratForm.keperluan}
                     onChange={(e) =>
                       setSuratForm({ ...suratForm, keperluan: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                    className="input-field py-2.5"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submittingSurat}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white font-semibold text-sm disabled:opacity-60 transition"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white font-semibold text-sm disabled:opacity-60 transition"
                 >
-                  <Send className="w-4 h-4" />
+                  <Send className="w-4 h-4" aria-hidden="true" />
                   <span>
-                    {submittingSurat ? "Mengirim Pengajuan..." : "Kirim Pengajuan Surat"}
+                    {submittingSurat
+                      ? "Mengirim Pengajuan..."
+                      : "Kirim Pengajuan Surat"}
                   </span>
                 </button>
               </form>
@@ -683,7 +688,7 @@ function LayananContent() {
                 <h2 className="text-lg font-bold text-[#0F2937]">
                   Cek Status & Cetak PDF Surat
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   Masukkan Kode Tiket Anda (contoh:{" "}
                   <code className="bg-slate-100 px-1.5 py-0.5 rounded">
                     SRT-202612-001
@@ -693,15 +698,16 @@ function LayananContent() {
 
                 <form onSubmit={handleCekTicket} className="flex gap-2">
                   <input
+                    aria-label="Masukkan kode tiket surat"
                     value={cekKode}
                     onChange={(e) => setCekKode(e.target.value)}
                     placeholder="Kode Tiket SRT-..."
-                    className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm uppercase"
+                    className="input-field flex-1 uppercase"
                   />
                   <button
                     type="submit"
                     disabled={searchingTicket}
-                    className="px-4 py-2.5 rounded-xl bg-[#0F2937] text-white text-sm font-semibold disabled:opacity-60"
+                    className="min-h-[42px] px-5 py-2 rounded-xl bg-[#0F2937] hover:bg-slate-800 text-white text-sm font-semibold disabled:opacity-60 transition"
                   >
                     {searchingTicket ? "..." : "Cek"}
                   </button>
@@ -752,9 +758,9 @@ function LayananContent() {
                       <button
                         type="button"
                         onClick={triggerPrintSurat}
-                        className="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0E909C] hover:bg-[#0B7480] text-white text-xs font-bold transition"
+                        className="w-full mt-2 inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 rounded-xl bg-[#0E909C] hover:bg-[#0B7480] text-white text-xs font-bold transition"
                       >
-                        <Printer className="w-4 h-4" />
+                        <Printer className="w-4 h-4" aria-hidden="true" />
                         <span>Cetak / Save PDF Surat Pengantar Resmi</span>
                       </button>
                     ) : (
@@ -774,20 +780,25 @@ function LayananContent() {
         {tab === "regulasi" && (
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="relative flex-1 max-w-md">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <div className="relative flex-1 min-w-[220px] max-w-md">
+                <Search
+                  className="w-4 h-4 text-slate-400 absolute left-3.5 top-3"
+                  aria-hidden="true"
+                />
                 <input
                   type="search"
+                  aria-label="Cari peraturan RT atau SK RT"
                   value={regSearch}
                   onChange={(e) => setRegSearch(e.target.value)}
                   placeholder="Cari Peraturan RT atau SK RT..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm"
+                  className="input-field pl-10"
                 />
               </div>
               <select
+                aria-label="Filter jenis regulasi"
                 value={regJenis}
                 onChange={(e) => setRegJenis(e.target.value)}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"
+                className="input-field w-auto min-w-[190px]"
               >
                 <option value="Semua">Semua Jenis Dokumen</option>
                 <option value="Peraturan RT">Peraturan RT</option>
@@ -800,7 +811,7 @@ function LayananContent() {
               {regulasiList.map((r) => (
                 <div key={r.id} className="soft-card rounded-2xl p-6 space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-full bg-[#E8F7F9] text-[#0E909C] text-xs font-bold">
+                    <span className="px-3 py-1 rounded-full bg-[#E8F7F9] text-[#0E909C] text-xs font-bold whitespace-nowrap">
                       {r.jenis}
                     </span>
                     <span className="text-xs font-mono text-slate-500">
@@ -823,7 +834,7 @@ function LayananContent() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E909C] hover:underline pt-1"
                     >
-                      <FileText className="w-4 h-4" /> Buka / Unduh Dokumen
+                      <FileText className="w-4 h-4" aria-hidden="true" /> Buka / Unduh Dokumen
                     </a>
                   )}
                 </div>
@@ -846,28 +857,30 @@ function LayananContent() {
               </h2>
               <form onSubmit={handleSubmitAspirasi} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                  <label htmlFor="asp-pengirim" className="field-label">
                     Nama Pengirim (Boleh Inisial / Blok)
                   </label>
                   <input
+                    id="asp-pengirim"
                     value={aspForm.namapengirim}
                     onChange={(e) =>
                       setAspForm({ ...aspForm, namapengirim: e.target.value })
                     }
                     placeholder="Contoh: Warga Blok C"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                    className="input-field"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                  <label htmlFor="asp-kategori" className="field-label">
                     Kategori
                   </label>
                   <select
+                    id="asp-kategori"
                     value={aspForm.kategori}
                     onChange={(e) =>
                       setAspForm({ ...aspForm, kategori: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"
+                    className="input-field"
                   >
                     <option value="Saran">Saran</option>
                     <option value="Pengaduan">Pengaduan Lingkungan</option>
@@ -875,38 +888,40 @@ function LayananContent() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                  <label htmlFor="asp-judul" className="field-label">
                     Judul Singkat *
                   </label>
                   <input
+                    id="asp-judul"
                     required
                     value={aspForm.judul}
                     onChange={(e) =>
                       setAspForm({ ...aspForm, judul: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                    className="input-field"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                  <label htmlFor="asp-isi" className="field-label">
                     Uraian Lengkap *
                   </label>
                   <textarea
+                    id="asp-isi"
                     required
                     rows={4}
                     value={aspForm.isi}
                     onChange={(e) =>
                       setAspForm({ ...aspForm, isi: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                    className="input-field py-2.5"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={submittingAsp}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white text-sm font-semibold disabled:opacity-60 transition"
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white text-sm font-semibold disabled:opacity-60 transition"
                 >
-                  <Send className="w-4 h-4" />
+                  <Send className="w-4 h-4" aria-hidden="true" />
                   <span>
                     {submittingAsp ? "Mengirim..." : "Kirim ke Pengurus RT"}
                   </span>
@@ -915,32 +930,32 @@ function LayananContent() {
             </div>
 
             <div className="lg:col-span-7 space-y-5">
-              {/* Filter Rekap Bulanan & Tombol Save PDF */}
               <div className="soft-card rounded-2xl p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h2 className="text-lg font-bold text-[#0F2937]">
                       Rekap Bulanan Aspirasi Warga
                     </h2>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-600">
                       Filter per bulan dan cetak atau simpan sebagai PDF resmi.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={triggerPrintAspirasi}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0F2937] hover:bg-slate-800 text-white text-xs font-bold transition"
+                    className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full bg-[#0F2937] hover:bg-slate-800 text-white text-xs font-bold transition"
                   >
-                    <Printer className="w-4 h-4" />
+                    <Printer className="w-4 h-4" aria-hidden="true" />
                     <span>Rekap Bulanan: Save PDF / Print</span>
                   </button>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
                   <select
+                    aria-label="Filter bulan aspirasi"
                     value={aspBulan}
                     onChange={(e) => setAspBulan(Number(e.target.value))}
-                    className="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"
+                    className="input-field w-auto"
                   >
                     <option value={0}>Semua Bulan</option>
                     {NAMA_BULAN.map((nama, idx) => (
@@ -950,9 +965,10 @@ function LayananContent() {
                     ))}
                   </select>
                   <select
+                    aria-label="Filter tahun aspirasi"
                     value={aspTahun}
                     onChange={(e) => setAspTahun(Number(e.target.value))}
-                    className="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"
+                    className="input-field w-auto"
                   >
                     {[2025, 2026, 2027].map((yr) => (
                       <option key={yr} value={yr}>
@@ -961,9 +977,10 @@ function LayananContent() {
                     ))}
                   </select>
                   <select
+                    aria-label="Filter kategori aspirasi"
                     value={aspKategori}
                     onChange={(e) => setAspKategori(e.target.value)}
-                    className="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"
+                    className="input-field w-auto"
                   >
                     <option value="Semua">Semua Kategori</option>
                     <option value="Saran">Saran</option>
@@ -972,13 +989,12 @@ function LayananContent() {
                   </select>
                 </div>
 
-                {/* Mini Rekap Summary Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 tabular-nums">
                   <div className="p-3 rounded-xl bg-slate-50 text-center">
                     <div className="text-lg font-extrabold text-[#0F2937]">
                       {aspData?.rekap.total ?? 0}
                     </div>
-                    <div className="text-[11px] text-slate-500">Total Masuk</div>
+                    <div className="text-[11px] text-slate-600">Total Masuk</div>
                   </div>
                   <div className="p-3 rounded-xl bg-cyan-50 text-center">
                     <div className="text-lg font-extrabold text-[#0E909C]">
@@ -1001,21 +1017,23 @@ function LayananContent() {
                 </div>
               </div>
 
-              {/* List Aspirasi */}
               <div className="space-y-4">
                 {(aspData?.items || []).map((a) => (
-                  <div key={a.id} className="soft-card rounded-2xl p-5 space-y-2.5">
+                  <div
+                    key={a.id}
+                    className="soft-card rounded-2xl p-5 space-y-2.5"
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs text-slate-400">
+                        <span className="font-mono text-xs text-slate-500">
                           {a.kodeaspirasi}
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#E8F7F9] text-[#0E909C] text-[11px] font-bold">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#E8F7F9] text-[#0E909C] text-[11px] font-bold whitespace-nowrap">
                           {a.kategori}
                         </span>
                       </div>
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap ${
                           a.status === "Selesai"
                             ? "bg-emerald-50 text-emerald-700"
                             : a.status === "Ditinjau"
@@ -1030,7 +1048,7 @@ function LayananContent() {
                       {a.judul}
                     </h3>
                     <p className="text-sm text-slate-600">{a.isi}</p>
-                    <div className="text-xs text-slate-400">
+                    <div className="text-xs text-slate-500">
                       Oleh: {a.namapengirim} • {formatTanggalIndo(a.tanggal)}
                     </div>
                     {a.tanggapanadmin && (
@@ -1059,7 +1077,13 @@ function LayananContent() {
 
 export default function LayananPage() {
   return (
-    <Suspense fallback={<div className="p-10 text-center">Memuat layanan warga...</div>}>
+    <Suspense
+      fallback={
+        <div className="p-10 text-center text-sm text-slate-500">
+          Memuat layanan warga...
+        </div>
+      }
+    >
       <LayananContent />
     </Suspense>
   );

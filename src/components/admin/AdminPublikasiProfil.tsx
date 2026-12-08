@@ -46,9 +46,15 @@ export function AdminPublikasiTab() {
 
   const loadAll = useCallback(async () => {
     const [b, a, g] = await Promise.all([
-      fetch("/api/berita?limit=20", { cache: "no-store" }).then((r) => r.json()),
-      fetch("/api/agenda?limit=20", { cache: "no-store" }).then((r) => r.json()),
-      fetch("/api/galeri?limit=20", { cache: "no-store" }).then((r) => r.json()),
+      fetch("/api/berita?limit=20", { cache: "no-store" }).then((r) =>
+        r.json()
+      ),
+      fetch("/api/agenda?limit=20", { cache: "no-store" }).then((r) =>
+        r.json()
+      ),
+      fetch("/api/galeri?limit=20", { cache: "no-store" }).then((r) =>
+        r.json()
+      ),
     ]);
     setBeritaList(b.items || []);
     setAgendaList(a.items || []);
@@ -143,43 +149,59 @@ export function AdminPublikasiTab() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
       {/* BERITA */}
       <div className="soft-card rounded-2xl p-5 space-y-4">
         <h3 className="font-bold text-[#0F2937]">Tambah Berita / Pengumuman</h3>
-        <form onSubmit={addBerita} className="space-y-2.5 text-sm">
-          <input
-            required
-            placeholder="Judul Berita *"
-            value={beritaForm.judul}
-            onChange={(e) =>
-              setBeritaForm({ ...beritaForm, judul: e.target.value })
-            }
-            className="w-full px-3 py-2 rounded-xl border border-slate-200"
-          />
-          <select
-            value={beritaForm.kategori}
-            onChange={(e) =>
-              setBeritaForm({ ...beritaForm, kategori: e.target.value })
-            }
-            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white"
-          >
-            <option value="Pengumuman">Pengumuman</option>
-            <option value="Berita">Berita</option>
-            <option value="Pembangunan">Pembangunan</option>
-          </select>
-          <textarea
-            required
-            rows={3}
-            placeholder="Isi Berita Lengkap *"
-            value={beritaForm.isi}
-            onChange={(e) =>
-              setBeritaForm({ ...beritaForm, isi: e.target.value })
-            }
-            className="w-full px-3 py-2 rounded-xl border border-slate-200"
-          />
+        <form onSubmit={addBerita} className="space-y-3">
+          <div>
+            <label htmlFor="brt-judul" className="field-label">
+              Judul Berita *
+            </label>
+            <input
+              id="brt-judul"
+              required
+              value={beritaForm.judul}
+              onChange={(e) =>
+                setBeritaForm({ ...beritaForm, judul: e.target.value })
+              }
+              className="input-field"
+            />
+          </div>
+          <div>
+            <label htmlFor="brt-kategori" className="field-label">
+              Kategori
+            </label>
+            <select
+              id="brt-kategori"
+              value={beritaForm.kategori}
+              onChange={(e) =>
+                setBeritaForm({ ...beritaForm, kategori: e.target.value })
+              }
+              className="input-field"
+            >
+              <option value="Pengumuman">Pengumuman</option>
+              <option value="Berita">Berita</option>
+              <option value="Pembangunan">Pembangunan</option>
+            </select>
+          </div>
+          <div>
+            <label htmlFor="brt-isi" className="field-label">
+              Isi Berita Lengkap *
+            </label>
+            <textarea
+              id="brt-isi"
+              required
+              rows={3}
+              value={beritaForm.isi}
+              onChange={(e) =>
+                setBeritaForm({ ...beritaForm, isi: e.target.value })
+              }
+              className="input-field py-2"
+            />
+          </div>
           <label className="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
-            <Upload className="w-3.5 h-3.5 text-[#0E909C]" />
+            <Upload className="w-3.5 h-3.5 text-[#0E909C]" aria-hidden="true" />
             <span>Upload Foto (Opsional)</span>
             <input
               type="file"
@@ -200,7 +222,7 @@ export function AdminPublikasiTab() {
           </label>
           <button
             type="submit"
-            className="w-full py-2.5 rounded-full bg-[#0E909C] text-white font-semibold"
+            className="w-full min-h-[42px] py-2.5 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white text-sm font-semibold transition"
           >
             Terbitkan Berita
           </button>
@@ -209,19 +231,20 @@ export function AdminPublikasiTab() {
           {beritaList.map((b) => (
             <div
               key={b.id}
-              className="flex items-center justify-between text-xs p-2 rounded bg-slate-50"
+              className="flex items-center justify-between text-xs p-2.5 rounded-xl bg-slate-50"
             >
               <span className="font-semibold truncate pr-2">{b.judul}</span>
               <button
                 type="button"
+                aria-label={`Hapus berita ${b.judul}`}
                 onClick={async () => {
                   await fetch(`/api/berita/${b.id}`, { method: "DELETE" });
                   invalidateCache("/api/berita");
                   await loadAll();
                 }}
-                className="text-rose-600"
+                className="text-rose-600 shrink-0"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
           ))}
@@ -231,67 +254,99 @@ export function AdminPublikasiTab() {
       {/* AGENDA */}
       <div className="soft-card rounded-2xl p-5 space-y-4">
         <h3 className="font-bold text-[#0F2937]">Tambah Agenda Kegiatan</h3>
-        <form onSubmit={addAgenda} className="space-y-2.5 text-sm">
-          <input
-            required
-            placeholder="Judul Acara *"
-            value={agendaForm.judul}
-            onChange={(e) =>
-              setAgendaForm({ ...agendaForm, judul: e.target.value })
-            }
-            className="w-full px-3 py-2 rounded-xl border border-slate-200"
-          />
-          <select
-            value={agendaForm.kategori}
-            onChange={(e) =>
-              setAgendaForm({ ...agendaForm, kategori: e.target.value })
-            }
-            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white"
-          >
-            <option value="Rapat RT">Rapat RT</option>
-            <option value="Kerja Bakti">Kerja Bakti</option>
-            <option value="Kumpulan">Kumpulan</option>
-            <option value="Hari Besar">Hari Besar</option>
-          </select>
-          <div className="grid grid-cols-2 gap-2">
+        <form onSubmit={addAgenda} className="space-y-3">
+          <div>
+            <label htmlFor="agd-judul" className="field-label">
+              Judul Acara *
+            </label>
             <input
-              type="date"
-              value={agendaForm.tanggal}
+              id="agd-judul"
+              required
+              value={agendaForm.judul}
               onChange={(e) =>
-                setAgendaForm({ ...agendaForm, tanggal: e.target.value })
+                setAgendaForm({ ...agendaForm, judul: e.target.value })
               }
-              className="px-3 py-2 rounded-xl border border-slate-200"
-            />
-            <input
-              placeholder="Jam (19:30 WIB)"
-              value={agendaForm.waktu}
-              onChange={(e) =>
-                setAgendaForm({ ...agendaForm, waktu: e.target.value })
-              }
-              className="px-3 py-2 rounded-xl border border-slate-200"
+              className="input-field"
             />
           </div>
-          <input
-            required
-            placeholder="Lokasi Kegiatan *"
-            value={agendaForm.lokasi}
-            onChange={(e) =>
-              setAgendaForm({ ...agendaForm, lokasi: e.target.value })
-            }
-            className="w-full px-3 py-2 rounded-xl border border-slate-200"
-          />
-          <textarea
-            rows={2}
-            placeholder="Keterangan Agenda"
-            value={agendaForm.deskripsi}
-            onChange={(e) =>
-              setAgendaForm({ ...agendaForm, deskripsi: e.target.value })
-            }
-            className="w-full px-3 py-2 rounded-xl border border-slate-200"
-          />
+          <div>
+            <label htmlFor="agd-kategori" className="field-label">
+              Kategori Acara
+            </label>
+            <select
+              id="agd-kategori"
+              value={agendaForm.kategori}
+              onChange={(e) =>
+                setAgendaForm({ ...agendaForm, kategori: e.target.value })
+              }
+              className="input-field"
+            >
+              <option value="Rapat RT">Rapat RT</option>
+              <option value="Kerja Bakti">Kerja Bakti</option>
+              <option value="Kumpulan">Kumpulan</option>
+              <option value="Hari Besar">Hari Besar</option>
+            </select>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label htmlFor="agd-tgl" className="field-label">
+                Tanggal
+              </label>
+              <input
+                id="agd-tgl"
+                type="date"
+                value={agendaForm.tanggal}
+                onChange={(e) =>
+                  setAgendaForm({ ...agendaForm, tanggal: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
+            <div>
+              <label htmlFor="agd-waktu" className="field-label">
+                Jam
+              </label>
+              <input
+                id="agd-waktu"
+                value={agendaForm.waktu}
+                onChange={(e) =>
+                  setAgendaForm({ ...agendaForm, waktu: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="agd-lokasi" className="field-label">
+              Lokasi Kegiatan *
+            </label>
+            <input
+              id="agd-lokasi"
+              required
+              value={agendaForm.lokasi}
+              onChange={(e) =>
+                setAgendaForm({ ...agendaForm, lokasi: e.target.value })
+              }
+              className="input-field"
+            />
+          </div>
+          <div>
+            <label htmlFor="agd-desc" className="field-label">
+              Keterangan Agenda
+            </label>
+            <textarea
+              id="agd-desc"
+              rows={2}
+              value={agendaForm.deskripsi}
+              onChange={(e) =>
+                setAgendaForm({ ...agendaForm, deskripsi: e.target.value })
+              }
+              className="input-field py-2"
+            />
+          </div>
           <button
             type="submit"
-            className="w-full py-2.5 rounded-full bg-[#0E909C] text-white font-semibold"
+            className="w-full min-h-[42px] py-2.5 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white text-sm font-semibold transition"
           >
             Simpan Agenda
           </button>
@@ -300,19 +355,20 @@ export function AdminPublikasiTab() {
           {agendaList.map((a) => (
             <div
               key={a.id}
-              className="flex items-center justify-between text-xs p-2 rounded bg-slate-50"
+              className="flex items-center justify-between text-xs p-2.5 rounded-xl bg-slate-50"
             >
               <span className="font-semibold truncate pr-2">{a.judul}</span>
               <button
                 type="button"
+                aria-label={`Hapus agenda ${a.judul}`}
                 onClick={async () => {
                   await fetch(`/api/agenda/${a.id}`, { method: "DELETE" });
                   invalidateCache("/api/agenda");
                   await loadAll();
                 }}
-                className="text-rose-600"
+                className="text-rose-600 shrink-0"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
           ))}
@@ -322,51 +378,73 @@ export function AdminPublikasiTab() {
       {/* GALERI */}
       <div className="soft-card rounded-2xl p-5 space-y-4">
         <h3 className="font-bold text-[#0F2937]">Tambah Galeri Foto / Video</h3>
-        <form onSubmit={addGaleri} className="space-y-2.5 text-sm">
-          <input
-            required
-            placeholder="Judul Dokumentasi *"
-            value={galeriForm.judul}
-            onChange={(e) =>
-              setGaleriForm({ ...galeriForm, judul: e.target.value })
-            }
-            className="w-full px-3 py-2 rounded-xl border border-slate-200"
-          />
-          <div className="grid grid-cols-2 gap-2">
-            <select
-              value={galeriForm.tipe}
+        <form onSubmit={addGaleri} className="space-y-3">
+          <div>
+            <label htmlFor="glr-judul" className="field-label">
+              Judul Dokumentasi *
+            </label>
+            <input
+              id="glr-judul"
+              required
+              value={galeriForm.judul}
               onChange={(e) =>
-                setGaleriForm({ ...galeriForm, tipe: e.target.value })
+                setGaleriForm({ ...galeriForm, judul: e.target.value })
               }
-              className="px-3 py-2 rounded-xl border border-slate-200 bg-white"
-            >
-              <option value="Foto">Foto</option>
-              <option value="Video">Video (YouTube/MP4)</option>
-            </select>
-            <select
-              value={galeriForm.kategori}
-              onChange={(e) =>
-                setGaleriForm({ ...galeriForm, kategori: e.target.value })
-              }
-              className="px-3 py-2 rounded-xl border border-slate-200 bg-white"
-            >
-              <option value="Kegiatan Warga">Kegiatan Warga</option>
-              <option value="Infrastruktur">Infrastruktur</option>
-              <option value="Acara RT">Acara RT</option>
-            </select>
+              className="input-field"
+            />
           </div>
-          <input
-            required
-            placeholder="URL Foto/YouTube atau Upload Foto *"
-            value={galeriForm.mediaurl}
-            onChange={(e) =>
-              setGaleriForm({ ...galeriForm, mediaurl: e.target.value })
-            }
-            className="w-full px-3 py-2 rounded-xl border border-slate-200"
-          />
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label htmlFor="glr-tipe" className="field-label">
+                Tipe Media
+              </label>
+              <select
+                id="glr-tipe"
+                value={galeriForm.tipe}
+                onChange={(e) =>
+                  setGaleriForm({ ...galeriForm, tipe: e.target.value })
+                }
+                className="input-field"
+              >
+                <option value="Foto">Foto</option>
+                <option value="Video">Video (YouTube/MP4)</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="glr-kategori" className="field-label">
+                Kategori
+              </label>
+              <select
+                id="glr-kategori"
+                value={galeriForm.kategori}
+                onChange={(e) =>
+                  setGaleriForm({ ...galeriForm, kategori: e.target.value })
+                }
+                className="input-field"
+              >
+                <option value="Kegiatan Warga">Kegiatan Warga</option>
+                <option value="Infrastruktur">Infrastruktur</option>
+                <option value="Acara RT">Acara RT</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label htmlFor="glr-url" className="field-label">
+              URL Foto / YouTube *
+            </label>
+            <input
+              id="glr-url"
+              required
+              value={galeriForm.mediaurl}
+              onChange={(e) =>
+                setGaleriForm({ ...galeriForm, mediaurl: e.target.value })
+              }
+              className="input-field"
+            />
+          </div>
           {galeriForm.tipe === "Foto" && (
             <label className="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
-              <Upload className="w-3.5 h-3.5 text-[#0E909C]" />
+              <Upload className="w-3.5 h-3.5 text-[#0E909C]" aria-hidden="true" />
               <span>Atau Pilih File Foto dari HP/PC</span>
               <input
                 type="file"
@@ -376,18 +454,23 @@ export function AdminPublikasiTab() {
               />
             </label>
           )}
-          <textarea
-            rows={2}
-            placeholder="Deskripsi Singkat"
-            value={galeriForm.deskripsi}
-            onChange={(e) =>
-              setGaleriForm({ ...galeriForm, deskripsi: e.target.value })
-            }
-            className="w-full px-3 py-2 rounded-xl border border-slate-200"
-          />
+          <div>
+            <label htmlFor="glr-desc" className="field-label">
+              Deskripsi Singkat
+            </label>
+            <textarea
+              id="glr-desc"
+              rows={2}
+              value={galeriForm.deskripsi}
+              onChange={(e) =>
+                setGaleriForm({ ...galeriForm, deskripsi: e.target.value })
+              }
+              className="input-field py-2"
+            />
+          </div>
           <button
             type="submit"
-            className="w-full py-2.5 rounded-full bg-[#0E909C] text-white font-semibold"
+            className="w-full min-h-[42px] py-2.5 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white text-sm font-semibold transition"
           >
             Simpan ke Galeri
           </button>
@@ -396,21 +479,22 @@ export function AdminPublikasiTab() {
           {galeriList.map((g) => (
             <div
               key={g.id}
-              className="flex items-center justify-between text-xs p-2 rounded bg-slate-50"
+              className="flex items-center justify-between text-xs p-2.5 rounded-xl bg-slate-50"
             >
               <span className="font-semibold truncate pr-2">
                 [{g.tipe}] {g.judul}
               </span>
               <button
                 type="button"
+                aria-label={`Hapus galeri ${g.judul}`}
                 onClick={async () => {
                   await fetch(`/api/galeri/${g.id}`, { method: "DELETE" });
                   invalidateCache("/api/galeri");
                   await loadAll();
                 }}
-                className="text-rose-600"
+                className="text-rose-600 shrink-0"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
           ))}
@@ -507,140 +591,204 @@ export function AdminProfilPengurusTab() {
       body: JSON.stringify(pwdForm),
     });
     const data = await res.json();
-    if (!res.ok) return showToast(data?.error || "Gagal ubah password.", "error");
+    if (!res.ok)
+      return showToast(data?.error || "Gagal ubah password.", "error");
     showToast("Password Admin berhasil diganti.", "success");
     setPwdForm({ oldPassword: "", newPassword: "" });
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-7 soft-card rounded-2xl p-6 space-y-4">
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+      <div className="xl:col-span-7 soft-card rounded-2xl p-6 space-y-4">
         <h3 className="font-bold text-[#0F2937] text-lg">
           Edit Profil Wilayah, Visi Misi & Peta
         </h3>
-        <form onSubmit={saveProfil} className="space-y-3 text-sm">
+        <form onSubmit={saveProfil} className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input
-              value={profil.tipologi}
-              onChange={(e) =>
-                setProfil({ ...profil, tipologi: e.target.value })
-              }
-              placeholder="Tipologi RT"
-              className="px-3.5 py-2 rounded-xl border border-slate-200"
-            />
-            <input
-              value={profil.notelepon}
-              onChange={(e) =>
-                setProfil({ ...profil, notelepon: e.target.value })
-              }
-              placeholder="No. Telepon Sekretariat"
-              className="px-3.5 py-2 rounded-xl border border-slate-200"
+            <div>
+              <label htmlFor="prf-tipologi" className="field-label">
+                Tipologi RT
+              </label>
+              <input
+                id="prf-tipologi"
+                value={profil.tipologi}
+                onChange={(e) =>
+                  setProfil({ ...profil, tipologi: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
+            <div>
+              <label htmlFor="prf-telp" className="field-label">
+                No. Telepon Sekretariat
+              </label>
+              <input
+                id="prf-telp"
+                value={profil.notelepon}
+                onChange={(e) =>
+                  setProfil({ ...profil, notelepon: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="prf-visi" className="field-label">
+              Visi RT
+            </label>
+            <textarea
+              id="prf-visi"
+              rows={2}
+              value={profil.visi}
+              onChange={(e) => setProfil({ ...profil, visi: e.target.value })}
+              className="input-field py-2"
             />
           </div>
-          <textarea
-            rows={2}
-            value={profil.visi}
-            onChange={(e) => setProfil({ ...profil, visi: e.target.value })}
-            placeholder="Visi RT"
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
-          />
-          <textarea
-            rows={4}
-            value={profil.misi}
-            onChange={(e) => setProfil({ ...profil, misi: e.target.value })}
-            placeholder="Misi RT"
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200"
-          />
+          <div>
+            <label htmlFor="prf-misi" className="field-label">
+              Misi RT
+            </label>
+            <textarea
+              id="prf-misi"
+              rows={4}
+              value={profil.misi}
+              onChange={(e) => setProfil({ ...profil, misi: e.target.value })}
+              className="input-field py-2"
+            />
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input
-              value={profil.batasutara}
-              onChange={(e) =>
-                setProfil({ ...profil, batasutara: e.target.value })
-              }
-              placeholder="Batas Utara"
-              className="px-3.5 py-2 rounded-xl border border-slate-200"
-            />
-            <input
-              value={profil.batasselatan}
-              onChange={(e) =>
-                setProfil({ ...profil, batasselatan: e.target.value })
-              }
-              placeholder="Batas Selatan"
-              className="px-3.5 py-2 rounded-xl border border-slate-200"
-            />
-            <input
-              value={profil.batastimur}
-              onChange={(e) =>
-                setProfil({ ...profil, batastimur: e.target.value })
-              }
-              placeholder="Batas Timur"
-              className="px-3.5 py-2 rounded-xl border border-slate-200"
-            />
-            <input
-              value={profil.batasbarat}
-              onChange={(e) =>
-                setProfil({ ...profil, batasbarat: e.target.value })
-              }
-              placeholder="Batas Barat"
-              className="px-3.5 py-2 rounded-xl border border-slate-200"
-            />
+            <div>
+              <label htmlFor="prf-utara" className="field-label">
+                Batas Utara
+              </label>
+              <input
+                id="prf-utara"
+                value={profil.batasutara}
+                onChange={(e) =>
+                  setProfil({ ...profil, batasutara: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
+            <div>
+              <label htmlFor="prf-selatan" className="field-label">
+                Batas Selatan
+              </label>
+              <input
+                id="prf-selatan"
+                value={profil.batasselatan}
+                onChange={(e) =>
+                  setProfil({ ...profil, batasselatan: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
+            <div>
+              <label htmlFor="prf-timur" className="field-label">
+                Batas Timur
+              </label>
+              <input
+                id="prf-timur"
+                value={profil.batastimur}
+                onChange={(e) =>
+                  setProfil({ ...profil, batastimur: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
+            <div>
+              <label htmlFor="prf-barat" className="field-label">
+                Batas Barat
+              </label>
+              <input
+                id="prf-barat"
+                value={profil.batasbarat}
+                onChange={(e) =>
+                  setProfil({ ...profil, batasbarat: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
           </div>
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0E909C] text-white font-semibold"
+            className="inline-flex items-center gap-2 min-h-[42px] px-6 py-2.5 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white text-sm font-semibold transition"
           >
-            <Save className="w-4 h-4" /> Simpan Perubahan Profil
+            <Save className="w-4 h-4" aria-hidden="true" /> Simpan Perubahan Profil
           </button>
         </form>
       </div>
 
-      <div className="lg:col-span-5 space-y-6">
+      <div className="xl:col-span-5 space-y-6">
         <div className="soft-card rounded-2xl p-6 space-y-3">
           <h3 className="font-bold text-[#0F2937]">
             Struktur Organisasi / Pengurus RT
           </h3>
-          <form onSubmit={addPengurus} className="space-y-2.5 text-sm">
-            <input
-              required
-              placeholder="Nama Pengurus *"
-              value={newPengurus.nama}
-              onChange={(e) =>
-                setNewPengurus({ ...newPengurus, nama: e.target.value })
-              }
-              className="w-full px-3 py-2 rounded-xl border border-slate-200"
-            />
-            <div className="grid grid-cols-2 gap-2">
+          <form onSubmit={addPengurus} className="space-y-3">
+            <div>
+              <label htmlFor="pgr-nama" className="field-label">
+                Nama Pengurus *
+              </label>
               <input
+                id="pgr-nama"
                 required
-                placeholder="Jabatan *"
-                value={newPengurus.jabatan}
+                value={newPengurus.nama}
                 onChange={(e) =>
-                  setNewPengurus({ ...newPengurus, jabatan: e.target.value })
+                  setNewPengurus({ ...newPengurus, nama: e.target.value })
                 }
-                className="px-3 py-2 rounded-xl border border-slate-200"
-              />
-              <input
-                placeholder="No. HP"
-                value={newPengurus.notelepon}
-                onChange={(e) =>
-                  setNewPengurus({ ...newPengurus, notelepon: e.target.value })
-                }
-                className="px-3 py-2 rounded-xl border border-slate-200"
+                className="input-field"
               />
             </div>
-            <input
-              placeholder="Bidang Tugas"
-              value={newPengurus.bidang}
-              onChange={(e) =>
-                setNewPengurus({ ...newPengurus, bidang: e.target.value })
-              }
-              className="w-full px-3 py-2 rounded-xl border border-slate-200"
-            />
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label htmlFor="pgr-jabatan" className="field-label">
+                  Jabatan *
+                </label>
+                <input
+                  id="pgr-jabatan"
+                  required
+                  value={newPengurus.jabatan}
+                  onChange={(e) =>
+                    setNewPengurus({ ...newPengurus, jabatan: e.target.value })
+                  }
+                  className="input-field"
+                />
+              </div>
+              <div>
+                <label htmlFor="pgr-hp" className="field-label">
+                  No. HP
+                </label>
+                <input
+                  id="pgr-hp"
+                  value={newPengurus.notelepon}
+                  onChange={(e) =>
+                    setNewPengurus({
+                      ...newPengurus,
+                      notelepon: e.target.value,
+                    })
+                  }
+                  className="input-field"
+                />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="pgr-bidang" className="field-label">
+                Bidang Tugas
+              </label>
+              <input
+                id="pgr-bidang"
+                value={newPengurus.bidang}
+                onChange={(e) =>
+                  setNewPengurus({ ...newPengurus, bidang: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-full bg-[#0F2937] text-white text-xs font-bold"
+              className="w-full inline-flex items-center justify-center gap-1.5 min-h-[40px] py-2 rounded-full bg-[#0F2937] hover:bg-slate-800 text-white text-xs font-bold transition"
             >
-              <Plus className="w-3.5 h-3.5" /> Tambah Pengurus
+              <Plus className="w-3.5 h-3.5" aria-hidden="true" /> Tambah Pengurus
             </button>
           </form>
 
@@ -656,14 +804,15 @@ export function AdminProfilPengurusTab() {
                 </div>
                 <button
                   type="button"
+                  aria-label={`Hapus ${p.nama}`}
                   onClick={async () => {
                     await fetch(`/api/pengurus/${p.id}`, { method: "DELETE" });
                     invalidateCache("/api/profil");
                     await loadData();
                   }}
-                  className="text-rose-600"
+                  className="text-rose-600 shrink-0"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
             ))}
@@ -672,32 +821,45 @@ export function AdminProfilPengurusTab() {
 
         <div className="soft-card rounded-2xl p-6 space-y-3">
           <h3 className="font-bold text-[#0F2937] flex items-center gap-2">
-            <KeyRound className="w-4 h-4 text-[#0E909C]" /> Ubah Password Admin
+            <KeyRound className="w-4 h-4 text-[#0E909C]" aria-hidden="true" /> Ubah
+            Password Admin
           </h3>
-          <form onSubmit={changePassword} className="space-y-2.5 text-sm">
-            <input
-              required
-              type="password"
-              placeholder="Password Lama"
-              value={pwdForm.oldPassword}
-              onChange={(e) =>
-                setPwdForm({ ...pwdForm, oldPassword: e.target.value })
-              }
-              className="w-full px-3 py-2 rounded-xl border border-slate-200"
-            />
-            <input
-              required
-              type="password"
-              placeholder="Password Baru (min. 6 karakter)"
-              value={pwdForm.newPassword}
-              onChange={(e) =>
-                setPwdForm({ ...pwdForm, newPassword: e.target.value })
-              }
-              className="w-full px-3 py-2 rounded-xl border border-slate-200"
-            />
+          <form onSubmit={changePassword} className="space-y-3">
+            <div>
+              <label htmlFor="pwd-old" className="field-label">
+                Password Lama
+              </label>
+              <input
+                id="pwd-old"
+                required
+                type="password"
+                autoComplete="current-password"
+                value={pwdForm.oldPassword}
+                onChange={(e) =>
+                  setPwdForm({ ...pwdForm, oldPassword: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
+            <div>
+              <label htmlFor="pwd-new" className="field-label">
+                Password Baru (min. 6 karakter)
+              </label>
+              <input
+                id="pwd-new"
+                required
+                type="password"
+                autoComplete="new-password"
+                value={pwdForm.newPassword}
+                onChange={(e) =>
+                  setPwdForm({ ...pwdForm, newPassword: e.target.value })
+                }
+                className="input-field"
+              />
+            </div>
             <button
               type="submit"
-              className="w-full py-2 rounded-full bg-slate-800 text-white text-xs font-bold"
+              className="w-full min-h-[40px] py-2 rounded-full bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition"
             >
               Perbarui Password
             </button>

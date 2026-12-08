@@ -8,10 +8,12 @@ import {
   ExternalLink,
   MapPin,
   Phone,
+  Search,
   Shield,
   Users,
 } from "lucide-react";
 import { PortalShell } from "@/components/PortalShell";
+import { PageHeader } from "@/components/PageHeader";
 import { fetchWithCache } from "@/lib/client-cache";
 
 interface ProfilData {
@@ -108,26 +110,15 @@ export default function ProfilPage() {
 
   return (
     <PortalShell profil={profil}>
-      <div className="bg-gradient-to-b from-[#EFF9FB] to-white py-10 border-b border-slate-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0E909C]">
-            Profil Wilayah & Kependudukan
-          </span>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0F2937]">
-            {profil?.namart || "RT 05 RW 02"}{" "}
-            <span className="text-[#0E909C]">
-              {profil?.desa || "Desa Ajibarang Kulon"}
-            </span>
-          </h1>
-          <p className="mt-2 text-slate-600 max-w-2xl text-sm sm:text-base">
-            {profil?.kecamatan || "Kecamatan Ajibarang"},{" "}
-            {profil?.kabupaten || "Kabupaten Banyumas"} — Tipologi:{" "}
-            <strong className="text-[#0F2937]">
-              {profil?.tipologi || "Memuat..."}
-            </strong>
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        breadcrumbLabel="Profil & Data"
+        eyebrow="Profil Wilayah & Kependudukan"
+        title={profil?.namart || "RT 05 RW 02"}
+        accentTitle={profil?.desa || "Desa Ajibarang Kulon"}
+        description={`${profil?.kecamatan || "Kecamatan Ajibarang"}, ${
+          profil?.kabupaten || "Kabupaten Banyumas"
+        } — Tipologi: ${profil?.tipologi || "Memuat..."}`}
+      />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
         {/* Visi, Misi & Batas Wilayah + Peta */}
@@ -135,7 +126,7 @@ export default function ProfilPage() {
           <div className="lg:col-span-6 space-y-6">
             <div className="soft-card rounded-2xl p-6 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0E909C]">
-                <Building2 className="w-4 h-4" /> Visi & Misi RT
+                <Building2 className="w-4 h-4" aria-hidden="true" /> Visi & Misi RT
               </div>
               <div>
                 <h2 className="text-base font-bold text-[#0F2937]">Visi</h2>
@@ -152,36 +143,36 @@ export default function ProfilPage() {
             </div>
 
             <div className="soft-card rounded-2xl p-6 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
-                <Compass className="w-4 h-4" /> Batas Wilayah & Tipologi
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700">
+                <Compass className="w-4 h-4" aria-hidden="true" /> Batas Wilayah & Tipologi
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase block">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase block">
                     Sebelah Utara
                   </span>
                   <span className="font-semibold text-[#0F2937]">
                     {profil?.batasutara || "-"}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase block">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase block">
                     Sebelah Selatan
                   </span>
                   <span className="font-semibold text-[#0F2937]">
                     {profil?.batasselatan || "-"}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase block">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase block">
                     Sebelah Timur
                   </span>
                   <span className="font-semibold text-[#0F2937]">
                     {profil?.batastimur || "-"}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase block">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase block">
                     Sebelah Barat
                   </span>
                   <span className="font-semibold text-[#0F2937]">
@@ -197,7 +188,7 @@ export default function ProfilPage() {
             <div className="soft-card rounded-2xl p-6 h-full flex flex-col justify-between space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0E909C]">
-                  <MapPin className="w-4 h-4" /> Peta Wilayah RT 05 RW 02
+                  <MapPin className="w-4 h-4" aria-hidden="true" /> Peta Wilayah RT 05 RW 02
                 </div>
                 <a
                   href={gmapsUrl}
@@ -205,7 +196,7 @@ export default function ProfilPage() {
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0E909C] hover:underline"
                 >
-                  Buka Google Maps <ExternalLink className="w-3.5 h-3.5" />
+                  Buka Google Maps <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
 
@@ -220,7 +211,7 @@ export default function ProfilPage() {
 
               <div className="text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
                 <span>{profil?.alamatsekretariat}</span>
-                <span className="font-mono bg-slate-100 px-2.5 py-1 rounded-md">
+                <span className="font-mono bg-slate-100 px-2.5 py-1 rounded-md tabular-nums">
                   {lat}, {lon}
                 </span>
               </div>
@@ -258,7 +249,7 @@ export default function ProfilPage() {
                   <p className="text-xs text-slate-500">{p.bidang}</p>
                   <div className="pt-1 flex items-center gap-3 text-xs text-slate-600">
                     <span className="inline-flex items-center gap-1">
-                      <Phone className="w-3.5 h-3.5 text-[#0E909C]" />
+                      <Phone className="w-3.5 h-3.5 text-[#0E909C]" aria-hidden="true" />
                       {p.notelepon}
                     </span>
                     <span className="text-slate-400">({p.periode})</span>
@@ -282,20 +273,19 @@ export default function ProfilPage() {
             </div>
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 hover:bg-[#E8F7F9] text-xs font-semibold text-[#0F2937] hover:text-[#0E909C] transition self-start"
+              className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full bg-slate-100 hover:bg-[#E8F7F9] text-xs font-semibold text-[#0F2937] hover:text-[#0E909C] transition self-start"
             >
-              <Shield className="w-3.5 h-3.5" />
+              <Shield className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Detail No. HP Warga khusus Admin</span>
             </Link>
           </div>
 
-          {/* 3-Column Compact Metric Grid (Anti Vertical Stacking) */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="soft-card rounded-2xl p-5">
               <span className="text-xs font-semibold text-slate-500">
                 Total Warga Aktif
               </span>
-              <div className="mt-1 text-2xl font-extrabold text-[#0F2937]">
+              <div className="mt-1 text-2xl font-extrabold text-[#0F2937] tabular-nums">
                 {s?.totalWarga ?? 0} Orang
               </div>
             </div>
@@ -303,7 +293,7 @@ export default function ProfilPage() {
               <span className="text-xs font-semibold text-slate-500">
                 Jumlah KK
               </span>
-              <div className="mt-1 text-2xl font-extrabold text-[#0E909C]">
+              <div className="mt-1 text-2xl font-extrabold text-[#0E909C] tabular-nums">
                 {s?.totalKK ?? 0} KK
               </div>
             </div>
@@ -311,7 +301,7 @@ export default function ProfilPage() {
               <span className="text-xs font-semibold text-slate-500">
                 Laki-laki / Perempuan
               </span>
-              <div className="mt-1 text-2xl font-extrabold text-[#0F2937]">
+              <div className="mt-1 text-2xl font-extrabold text-[#0F2937] tabular-nums">
                 {s?.lakiLaki ?? 0} / {s?.perempuan ?? 0}
               </div>
             </div>
@@ -319,7 +309,7 @@ export default function ProfilPage() {
               <span className="text-xs font-semibold text-slate-500">
                 Peserta Arisan Aktif
               </span>
-              <div className="mt-1 text-2xl font-extrabold text-violet-600">
+              <div className="mt-1 text-2xl font-extrabold text-violet-600 tabular-nums">
                 {s?.pesertaArisan ?? 0} Warga
               </div>
             </div>
@@ -341,7 +331,7 @@ export default function ProfilPage() {
                   style={{ width: `${pctP}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-sm">
+              <div className="flex items-center justify-between text-sm tabular-nums">
                 <span className="inline-flex items-center gap-2 font-semibold text-[#0F2937]">
                   <span className="w-3 h-3 rounded-full bg-[#0E909C]" />
                   Laki-laki: {s?.lakiLaki ?? 0} ({pctL}%)
@@ -368,7 +358,7 @@ export default function ProfilPage() {
                   );
                   return (
                     <div key={b.blok} className="space-y-1">
-                      <div className="flex justify-between text-xs font-semibold text-slate-600">
+                      <div className="flex justify-between text-xs font-semibold text-slate-600 tabular-nums">
                         <span>{b.blok}</span>
                         <span>
                           {b.jumlah} Warga ({pct}%)
@@ -387,65 +377,72 @@ export default function ProfilPage() {
             </div>
           </div>
 
-          {/* Public Resident Directory (NO No. HP exposed for privacy) */}
+          {/* Public Resident Directory */}
           <div className="soft-card rounded-2xl p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#0E909C]" />
+                <Users className="w-5 h-5 text-[#0E909C]" aria-hidden="true" />
                 <h3 className="font-bold text-[#0F2937] text-base">
                   Daftar Anggota Warga RT 05 RW 02
                 </h3>
               </div>
-              <input
-                type="search"
-                value={searchWarga}
-                onChange={(e) => setSearchWarga(e.target.value)}
-                placeholder="Cari nama atau nomor rumah..."
-                className="px-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E909C]/30 focus:border-[#0E909C]"
-              />
+              <div className="relative w-full sm:w-72">
+                <Search
+                  className="w-4 h-4 text-slate-400 absolute left-3.5 top-3"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  aria-label="Cari nama atau nomor rumah warga"
+                  value={searchWarga}
+                  onChange={(e) => setSearchWarga(e.target.value)}
+                  placeholder="Cari nama atau nomor rumah..."
+                  className="input-field pl-10"
+                />
+              </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
               Demi perlindungan privasi warga, kolom Nomor HP, NIK, dan Nomor KK
               disembunyikan di halaman publik dan hanya dapat diakses oleh
               Pengurus melalui Dashboard Admin.
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+            <div className="table-frame">
+              <table className="fluid-table w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 text-slate-500">
-                    <th className="py-3 px-3 font-semibold">Kode</th>
-                    <th className="py-3 px-3 font-semibold">Nama Lengkap</th>
-                    <th className="py-3 px-3 font-semibold">Jenis Kelamin</th>
-                    <th className="py-3 px-3 font-semibold">Nomor Rumah</th>
-                    <th className="py-3 px-3 font-semibold">Hunian</th>
-                    <th className="py-3 px-3 font-semibold">Arisan</th>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                    <th className="py-3 px-3.5 font-semibold whitespace-nowrap">Kode</th>
+                    <th className="py-3 px-3.5 font-semibold">Nama Lengkap</th>
+                    <th className="py-3 px-3.5 font-semibold whitespace-nowrap">Jenis Kelamin</th>
+                    <th className="py-3 px-3.5 font-semibold">Nomor Rumah</th>
+                    <th className="py-3 px-3.5 font-semibold">Hunian</th>
+                    <th className="py-3 px-3.5 font-semibold">Arisan</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {filteredWarga.map((w) => (
-                    <tr key={w.id} className="hover:bg-slate-50/80">
-                      <td className="py-3 px-3 font-mono text-xs text-slate-500">
+                    <tr key={w.id} className="hover:bg-slate-50/80 transition">
+                      <td className="py-3 px-3.5 font-mono text-xs text-slate-500 whitespace-nowrap">
                         {w.kodewarga}
                       </td>
-                      <td className="py-3 px-3 font-semibold text-[#0F2937]">
+                      <td className="py-3 px-3.5 font-semibold text-[#0F2937]">
                         {w.namalengkap}
                       </td>
-                      <td className="py-3 px-3 text-slate-600">
+                      <td className="py-3 px-3.5 text-slate-600 whitespace-nowrap">
                         {w.jeniskelamin}
                       </td>
-                      <td className="py-3 px-3 text-slate-600">
+                      <td className="py-3 px-3.5 text-slate-600">
                         {w.alamatblok}
                       </td>
-                      <td className="py-3 px-3">
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+                      <td className="py-3 px-3.5">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 whitespace-nowrap">
                           {w.statushunian}
                         </span>
                       </td>
-                      <td className="py-3 px-3">
+                      <td className="py-3 px-3.5">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${
                             w.pesertaarisan
                               ? "bg-emerald-50 text-emerald-700"
                               : "bg-slate-100 text-slate-500"
