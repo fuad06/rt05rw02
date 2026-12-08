@@ -1,17 +1,25 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
+  Download,
+  FileSpreadsheet,
   Plus,
   Search,
   Shuffle,
   Sparkles,
   Trash2,
   Edit3,
+  Upload,
   Users,
 } from "lucide-react";
 import { useToast } from "@/components/ToastProvider";
 import { invalidateCache } from "@/lib/client-cache";
+import {
+  ParsedCsvWargaRow,
+  parseWargaCsv,
+  WARGA_CSV_TEMPLATE,
+} from "@/lib/csv-warga";
 import { formatRupiah, getJakartaNowParts } from "@/lib/format";
 
 interface WargaItem {
@@ -61,6 +69,13 @@ export function AdminWargaTab() {
     statusaktif: true,
   });
   const [saving, setSaving] = useState(false);
+
+  // Import CSV state
+  const csvInputRef = useRef<HTMLInputElement | null>(null);
+  const [csvFileName, setCsvFileName] = useState("");
+  const [csvRows, setCsvRows] = useState<ParsedCsvWargaRow[]>([]);
+  const [importingCsv, setImportingCsv] = useState(false);
+  const [importNotes, setImportNotes] = useState<string[]>([]);
 
   const loadWarga = useCallback(async () => {
     setLoading(true);
@@ -146,6 +161,80 @@ export function AdminWargaTab() {
       await loadWarga();
     } catch {
       showToast("Gagal menghapus warga.", "error");
+    }
+  };
+
+  const handleDownloadTemplate = () => {
+    const blob = new Blob(["\uFEFF" + WARGA_CSV_TEMPLATE], {
+      type: "text/csv;charset=utf-8;",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "template-warga-rt05rw02.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleCsvSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImportNotes([]);
+    try {
+      const text = await file.text();
+      const parsed = parseWargaCsv(text);
+      if (parsed.length === 0) {
+        showToast("File CSV kosong atau tidak terbaca.", "error");
+        return;
+      }
+      setCsvFileName(file.name);
+      setCsvRows(parsed);
+    } catch {
+      showToast("Gagal membaca file CSV.", "error");
+    }
+  };
+
+  const handleResetCsv = () => {
+    setCsvFileName("");
+    setCsvRows([]);
+    if (csvInputRef.current) csvInputRef.current.value = "";
+  };
+
+  const handleImportCsv = async () => {
+    if (csvRows.length === 0) return;
+    setImportingCsv(true);
+    setImportNotes([]);
+    try {
+      const res = await fetch("/api/warga/import", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rows: csvRows }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        if (Array.isArray(data?.skippedReasons) && data.skippedReasons.length > 0) {
+          setImportNotes(data.skippedReasons);
+        }
+        throw new Error(data?.error || "Gagal mengimpor file CSV.");
+      }
+
+      const msg =
+        data.skippedCount > 0
+          ? `${data.importedCount} warga berhasil diimpor, ${data.skippedCount} baris dilewati.`
+          : `${data.importedCount} data warga berhasil diimpor dari CSV!`;
+      showToast(msg, "success");
+      if (Array.isArray(data?.skippedReasons) && data.skippedReasons.length > 0) {
+        setImportNotes(data.skippedReasons);
+      }
+      handleResetCsv();
+      invalidateCache("/api/statistik");
+      invalidateCache("/api/home");
+      invalidateCache("/api/arisan");
+      await loadWarga();
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Gagal import CSV.", "error");
+    } finally {
+      setImportingCsv(false);
     }
   };
 
@@ -305,6 +394,79 @@ export function AdminWargaTab() {
             </span>
           </button>
         </form>
+
+        {/* Import CSV Massal */}
+        <div className="pt-4 border-t border-slate-100 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-[#0F2937] flex items-center gap-1.5">
+              <FileSpreadsheet
+                className="w-4 h-4 text-[#0E909C]"
+                aria-hidden="true"
+              />
+              Import CSV Massal
+            </span>
+            <button
+              type="button"
+              onClick={handleDownloadTemplate}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E909C] hover:underline"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              Unduh Template
+            </button>
+          </div>
+
+          <label className="w-full flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-xl border border-dashed border-cyan-300 bg-[#F4FBFB] hover:bg-[#E8F7F9] text-xs font-semibold text-[#0F2937] cursor-pointer transition">
+            <Upload className="w-4 h-4 text-[#0E909C]" aria-hidden="true" />
+            <span>Pilih File CSV (.csv)</span>
+            <input
+              ref={csvInputRef}
+              type="file"
+              accept=".csv,text/csv"
+              className="hidden"
+              onChange={handleCsvSelect}
+            />
+          </label>
+
+          {csvRows.length > 0 && (
+            <div className="p-3 rounded-xl bg-[#EEF9FB] border border-cyan-200 space-y-2.5 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-[#0F2937] truncate">
+                  {csvFileName}
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-white text-[#0E909C] font-bold whitespace-nowrap">
+                  {csvRows.length} Baris
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={importingCsv}
+                  onClick={handleImportCsv}
+                  className="flex-1 min-h-[36px] px-3 py-1.5 rounded-full bg-[#0E909C] hover:bg-[#0B7480] text-white font-bold disabled:opacity-60 transition"
+                >
+                  {importingCsv ? "Mengimpor..." : "Mulai Import CSV"}
+                </button>
+                <button
+                  type="button"
+                  disabled={importingCsv}
+                  onClick={handleResetCsv}
+                  className="min-h-[36px] px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 font-semibold"
+                >
+                  Batal
+                </button>
+              </div>
+            </div>
+          )}
+
+          {importNotes.length > 0 && (
+            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 space-y-1 max-h-28 overflow-y-auto">
+              <div className="font-bold">Catatan Baris Dilewati:</div>
+              {importNotes.map((note, idx) => (
+                <div key={idx}>• {note}</div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="xl:col-span-7 soft-card rounded-2xl p-5 space-y-4">
